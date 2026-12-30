@@ -1,4 +1,8 @@
 Attribute VB_Name = "modBwtGetKeyState"
+' Назначение — Проверка состояния клавиши для выбора варианта команды.
+' Вход — Виртуальный код клавиши VKey из перечисления VirtualKeys.
+' Обработка — KeyPressed вызывает GetKeyState из user32 и проверяет знак результата.
+' Выход — Логическое значение True, если клавиша нажата, иначе False.
 Option Private Module
 #If Win64 Then
   Public Declare PtrSafe Function GetKeyState Lib "user32" (ByVal nVirtKey As VirtualKeys) As Integer

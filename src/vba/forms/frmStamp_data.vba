@@ -6,6 +6,13 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Attribute VB_TemplateDerived = False
 Attribute VB_Customizable = False
+' Назначение — Заполнение реквизитов основной надписи и проектного документа.
+' Вход — Значения полей формы, свойства активного документа, данные для импорта или выбранное
+'   факсимиле.
+' Обработка — Связывает команды формы с процедурами чтения и записи свойств, импорта реквизитов из
+'   Word и экспорта в CSV.
+' Выход — Обновлённые свойства документа, вставленное факсимиле или файл экспорта по выбранной
+'   команде.
 Option Explicit
 Private WithEvents oApp As Application
 Attribute oApp.VB_VarHelpID = -1

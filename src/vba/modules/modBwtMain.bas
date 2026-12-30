@@ -1,4 +1,10 @@
 Attribute VB_Name = "modBwtMain"
+' Назначение — Обработка команд ленты ГСТ.
+' Вход — Объект IRibbonControl, переданный Word при выборе команды.
+' Обработка — Два обработчика выбирают действие по control.ID и вызывают макрос оформления, работы
+'   со ссылками или другую команду.
+' Выход — Эффект определяется командой: меняется документ, открывается форма или переключается
+'   режим окна Word.
 Option Explicit
 Option Private Module
 Sub MacrosOfStyleGroup_BWT20210103(control As IRibbonControl)

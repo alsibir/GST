@@ -6,6 +6,11 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Attribute VB_TemplateDerived = False
 Attribute VB_Customizable = False
+' Назначение — Вставка и проверка полей Word через диалог выбора поля.
+' Вход — Положение курсора, тип поля и параметры, выбранные на форме.
+' Обработка — Формирует команды вставки PAGE, PAGEREF, LISTNUM, SEQ и других полей. Отдельные
+'   кнопки показывают код поля и координаты ячейки.
+' Выход — В документе появляется выбранное поле либо на экране выводятся диагностические сведения.
 Option Explicit
 Private WithEvents oApp As Application
 Attribute oApp.VB_VarHelpID = -1

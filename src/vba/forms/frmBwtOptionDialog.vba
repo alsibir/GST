@@ -6,6 +6,11 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Attribute VB_TemplateDerived = False
 Attribute VB_Customizable = False
+' Назначение — Настройка оформления документа через диалог параметров ГСТ.
+' Вход — Значения переменных документа, выбранные флажки, вкладка и команда пользователя.
+' Обработка — Заполняет элементы формы, обрабатывает выбор параметров и вызывает процедуры
+'   создания, копирования и исправления стилей и нумерации.
+' Выход — Обновлённые настройки и, для команд применения, изменённое оформление документа.
 Option Explicit
 Private WithEvents oApp As Application
 Attribute oApp.VB_VarHelpID = -1

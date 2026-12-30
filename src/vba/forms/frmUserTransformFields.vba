@@ -6,6 +6,12 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Attribute VB_TemplateDerived = False
 Attribute VB_Customizable = False
+' Назначение — Замена полей Word их текущим текстовым результатом по выбору пользователя.
+' Вход — Типы полей, цвет выделения и диапазон Selection.
+' Обработка — По длине выделения определяет область обработки и передаёт тип и цвет процедурам
+'   разрыва связи полей.
+' Выход — Результаты обработанных полей становятся обычным текстом с заданной подсветкой. Исходное
+'   выделение восстанавливается.
 Private Sub TransformFieldsToHardText(varColor)
   Application.ScreenUpdating = False
   Dim rngInitial As Range

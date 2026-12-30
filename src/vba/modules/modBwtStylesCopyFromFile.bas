@@ -1,4 +1,11 @@
 Attribute VB_Name = "modBwtStylesCopyFromFile"
+' Назначение — Импорт готового комплекта стилей в активный документ.
+' Вход — Базовое имя файла strFileName и необязательный признак ошибки blnError, передаваемый по
+'   ссылке.
+' Обработка — Перебирает каталоги BWT\\Styles и поддерживаемые расширения, затем вызывает
+'   CopyStylesFromTemplate.
+' Выход — При успехе обновляются стили активного документа. При неудаче устанавливается blnError и
+'   выводятся проверенные пути.
 Option Explicit
 Option Private Module
 Sub CopyBWTStylesFromFile(strFileName, Optional ByRef blnError As Boolean)

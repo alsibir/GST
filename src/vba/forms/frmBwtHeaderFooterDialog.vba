@@ -6,6 +6,11 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Attribute VB_TemplateDerived = False
 Attribute VB_Customizable = False
+' Назначение — Оформление листов документа из диалога колонтитулов.
+' Вход — Выбранная команда формы, текущий раздел, параметры рамки и реквизиты.
+' Обработка — Вызывает процедуры для настройки колонтитулов, вставки рамок, основных надписей,
+'   стандартных блоков и факсимиле.
+' Выход — В зависимости от команды меняются параметры раздела или содержимое документа.
 Option Explicit
 Private WithEvents oApp As Application
 Attribute oApp.VB_VarHelpID = -1

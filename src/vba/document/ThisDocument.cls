@@ -6,3 +6,7 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = True
 Attribute VB_TemplateDerived = False
 Attribute VB_Customizable = True
+' Назначение — Встроенный модуль объекта документа Word.
+' Вход — В этой версии обработчики событий документа отсутствуют.
+' Обработка — Файл содержит только атрибуты объекта ThisDocument.
+' Выход — Собственных возвращаемых значений и изменений документа нет.

@@ -6,6 +6,11 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Attribute VB_TemplateDerived = False
 Attribute VB_Customizable = False
+' Назначение — Подготовка поискового выражения для основного диалога обработки текста.
+' Вход — Кнопка вспомогательной формы и, для ряда кнопок, состояние клавиши Ctrl.
+' Обработка — Подставляет в поле txtAbb выражение для сокращения, ссылки или ошибки поля и при
+'   необходимости включает поиск по шаблону.
+' Выход — В форме frmTextProcessingDialog подготовлены параметры следующего поиска.
 Private Sub cmdInNo1_Click()
   If KeyPressed(VK_CONTROL) Then
     frmTextProcessingDialog.txtAbb.Text = "[Вв][^s ][0-9]"

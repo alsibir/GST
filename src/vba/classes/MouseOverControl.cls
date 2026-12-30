@@ -6,6 +6,11 @@ Attribute VB_PredeclaredId = False
 Attribute VB_Exposed = False
 Attribute VB_TemplateDerived = False
 Attribute VB_Customizable = False
+' Назначение — Отслеживание элемента формы под указателем для прокрутки колесом мыши.
+' Вход — Форма или элемент MSForms, дескриптор окна и события движения мыши.
+' Обработка — Привязывает обработчики к объекту нужного типа и сообщает модулю MouseScroll, над
+'   каким элементом находится указатель.
+' Выход — Экземпляр MouseOverControl с доступом к элементу и дескриптору формы.
 Option Explicit
 Private WithEvents m_CheckBox As MSForms.CheckBox
 Attribute m_CheckBox.VB_VarHelpID = -1

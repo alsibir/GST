@@ -1,4 +1,9 @@
 Attribute VB_Name = "modBwt_G_XML"
+' Назначение — Подготовка исходного текста VBA, содержащего XML для проекта Visio.
+' Вход — XML в тексте текущего документа Word.
+' Обработка — Убирает лишние пробелы и разрывы абзацев, формирует VBA-код и копирует результат
+'   через Selection.Copy.
+' Выход — Преобразованный текст в документе и его копия в буфере обмена.
 Option Explicit
 Option Private Module
 Sub ProcessTextInCurrentDocumentToFormVBACodeForXMLInVisioProject()

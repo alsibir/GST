@@ -1,4 +1,9 @@
 Attribute VB_Name = "modBwtXML"
+' Назначение — Управление видимостью групп и состоянием переключателей на ленте.
+' Вход — Объекты IRibbonUI и IRibbonControl, режим ширины экрана и состояния переключателей.
+' Обработка — Сохраняет ссылку на ленту, по ID вычисляет видимость групп и обрабатывает
+'   переключение флажков.
+' Выход — Word получает visible или pressed по ссылке и обновляет отображение элементов ленты.
 Option Explicit: Option Base 0: Option Compare Binary
 Private Const id_CB_1$ = "CB_1"
 Private Const id_CB_2$ = "CB_2"

@@ -6,6 +6,11 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Attribute VB_TemplateDerived = False
 Attribute VB_Customizable = False
+' Назначение — Поиск и обработка фрагментов технического текста из одной формы.
+' Вход — Строка или режим поиска, параметры формы и текущее выделение Word.
+' Обработка — Запускает поиск сокращений, формул и ссылок, обработку полей, преобразование таблиц и
+'   применение оформления.
+' Выход — Найденный фрагмент выделен либо содержимое документа изменено выбранной операцией.
 Option Explicit
 Private WithEvents oApp As Application
 Attribute oApp.VB_VarHelpID = -1

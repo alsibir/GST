@@ -6,6 +6,11 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Attribute VB_TemplateDerived = False
 Attribute VB_Customizable = False
+' Назначение — Быстрая вставка перекрёстной ссылки из небольшой формы выбора.
+' Вход — Нажатая кнопка, текущее выделение и доступные объекты документа.
+' Обработка — Передаёт выбранный тип ссылки процедурам AutoRefNumberingItem, AutoRefFTE или
+'   AutoRefLiteratureSeveral. При закрытии запоминает положение формы.
+' Выход — При успешном вызове в документ вставляется ссылка выбранного типа.
 Option Explicit
 Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
   Call MemoryFastRefDialogXY(False, Me.Left, Me.Top)
