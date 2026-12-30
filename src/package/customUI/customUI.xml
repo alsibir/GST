@@ -1,0 +1,2094 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="ControlVisibilityOfGroupsBWT2021">
+	<ribbon startFromScratch="false">
+		<tabs>
+			<tab id="__MainTab" label="ГСТ" insertBeforeMso="TabHome" >				
+<!--  -->
+<!-- ВИД -->
+<!--  -->
+<group id="__GroupView" label="Вид" imageMso="WindowNew">	
+	<box id="__BoxView1" boxStyle="vertical">
+		<control idMso="WindowNew" showLabel="false"/>						
+		<control idMso="WindowSideBySide" showLabel="false"/>
+		<control idMso="WindowSideBySideSynchronousScrolling" showLabel="false"/>
+	</box>
+	<box id="__BoxView2" boxStyle="vertical">
+		<checkBox id="CB_1" 
+			getPressed="checkBox_getPressed2021"
+			onAction="checkBox_onAction2021"
+			screentip="Показать только левую часть групп."
+			supertip="Если снять галочку, то будут показаны все группы."/>
+		<checkBox id="CB_2" 
+			getPressed="checkBox_getPressed2021"
+			onAction="checkBox_onAction2021"
+			screentip="Показать только правую часть групп."
+			supertip="Если снять галочку, то будут показаны все группы."/>				
+		<!-- <menu id="__menuGroupView" label=" " > -->
+		<menu id="__menuGroupView" label="м" >	
+			<button idMso="WindowSplit" showLabel="false" />
+			<button idMso="WindowResetPosition" showLabel="false" />
+			<control idMso="WindowSwitchWindowsMenuWord" showLabel="false" /> <!-- Перейти в другое окно -->
+			<menuSeparator id="__separator1_menuGroupView" />
+			<control idMso="ViewFullScreenReadingView" showLabel="false" /> <!-- Режим чтения -->
+			<control idMso="ViewPrintLayoutView" showLabel="false" /> <!-- Разметка страницы -->
+			<control idMso="ViewWebLayoutView" showLabel="false" /> <!-- Веб-документ -->
+			<control idMso="ViewOutlineView" showLabel="false" /> <!-- Структура -->
+			<control idMso="ViewDraftView" showLabel="false" /> <!-- Черновик -->				
+		</menu>		
+	</box>	
+	<dialogBoxLauncher>		
+		<button id="__cmd_DocumentMap" onAction="MacrosOfStyleGroup_BWT20210103" 
+			screentip="Схема документа (Область навигации).   "/>
+	</dialogBoxLauncher>
+</group>					
+<!--  -->
+<!-- СТИЛИ -->
+<!--  -->
+<group id="__GroupStyle" label="Стили" getVisible="group_GetVisible2021" imageMso="GroupStyles">					
+	
+	<box id="box_Options" boxStyle="vertical">	
+		
+		<splitButton id="__sb_Options">
+		
+		<!-- image="__img_OptionsBWT" -->		
+		<button id="__cmd_OptionsBWT" image="__img_MenuBWT" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Настройки ГСТ"
+		supertip="Открыть окно настроек (настройки сохраняются в текущем документе в переменных Word).
+		"
+		/>
+		
+		<menu id="__menu_BWT" image="__img_MenuBWT"  
+		screentip="Меню ГСТ"
+		supertip="Открыть перечень диалоговых окон и команд.
+		"
+		>
+			
+			<!-- image="__img_OptionsBWT" -->
+			<button id="__cmd_OptionsBWT_replica" image="__img_MenuBWT" label="Настройки ГСТ" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Настройки ГСТ"
+			supertip="Открыть окно настроек (настройки сохраняются в текущем документе в переменных Word).
+			"
+			/>
+			
+			<button id="__cmd_HeaderFooterDialog" image="__img_HeaderFooterDialog" label="Диалог &quot;Колонтитулы&quot;" onAction="MacrosOfOtherGroups_BWT20210103"
+			screentip="Диалог &quot;Колонтитулы&quot;."
+			supertip="Открыть окно для вставки рамок и штампов ГОСТ и других элементов в колонтитулы.
+			"
+			/>
+			
+			<button id="__cmd_StampDataDialog" imageMso="D" label="Диалог &quot;Ввод данных&quot;" onAction="MacrosOfOtherGroups_BWT20210103"
+			screentip="Диалог &quot;Ввод данных&quot;."
+			supertip="Открыть окно для задания свойств документа Word. Эти свойства выводятся через поля DOCPROPERTY.
+			"
+			/>
+			
+			<button id="__cmd_InsertFieldDialog" image="__img_InsertFieldDialog" label="Диалог &quot;Вставить поле&quot;"  onAction="MacrosOfOtherGroups_BWT20210103"
+			screentip="Диалог &quot;Вставить поле&quot;."
+			supertip="Открыть окно для вставки полей, коды которых разработаны с учетом стилей ГСТ и других особенностей.
+			"
+			/>
+						
+			<button id="__cmd_TextProcessingDialog" imageMso="FindDialog" label="Диалог &quot;Поиск текста&quot;" onAction="MacrosOfOtherGroups_BWT20210103"
+			screentip="Диалог &quot;Поиск текста&quot;."
+			supertip="Открыть окно для поиска аббревиатур и некоторых других элементов, которые требуется искать при оформлении научно-технического отчета.
+			"
+			/>
+			
+			<!-- старое изображение image="__img_TransformFieldsDialog" -->
+			<button id="__cmd_TransformFields" image="__img_TransformFields" label="Диалог &quot;Преобразовать поля в текст&quot;" onAction="MacrosOfOtherGroups_BWT20210103"
+			screentip="Диалог &quot;Преобразовать поля в текст&quot;."
+			supertip="Открыть окно для преобразования полей REF, SEQ, LISTNUM в обычный текст.
+			"
+			/>			
+			
+			<!-- <menuSeparator id="__ms_HeaderFooterPageNumberInsert" /> -->
+			
+			<!-- <control idMso="IndexAndTables" imageMso="TableOfContentsDialog" label="Диалог &quot;Оглавление и указатели&quot;" showLabel="true" /> -->
+			<!-- <control idMso="HeaderInsertGallery" /> -->
+			<!-- <control idMso="FooterInsertGallery" /> -->
+			<!-- <control idMso="HeaderFooterPageNumberInsert" /> -->			
+			<!-- <control idMso="HeaderFooterLinkToPrevious" /> -->			
+			<!-- <control idMso="HeaderFooterDifferentFirstPageWord" /> -->
+			<!-- <control idMso="HeaderFooterDifferentOddEvenPageWord" /> -->			
+			<!-- <control idMso="HeaderFooterClose" /> -->
+
+			
+			
+			
+			<menuSeparator id="__ms_ShowFieldCodes" />
+			
+			<control idMso="IndexAndTables" imageMso="TableOfContentsDialog" />
+			<control idMso="FieldInsert" />
+			
+			<menu id="__menu_ShowFieldCodes" imageMso="FieldCodes" label="Коды полей" >
+				
+				<button id="__cmd_ShowFieldCodesTrue" label="Показать" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Показать коды всех полей"
+				supertip="Чтобы показать или скрыть коды всех полей, можно использовать Alt+F9				
+				"
+				/>
+				
+				<button id="__cmd_ShowFieldCodesFalse" label="Скрыть" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Скрыть коды всех полей"
+				supertip="Чтобы показать или скрыть коды всех полей, можно использовать Alt+F9				
+				"
+				/>
+				
+				<button id="__cmd_ToggleShowCodes" label="Переключить отображение выделенных полей (Shift+F9)" onAction="MacrosOfOtherGroups_BWT20210103"		
+				screentip="Переключить отображение выделенных полей"
+				supertip="Чтобы показать или скрыть коды выделенных полей, используйте Shift+F9
+				"
+				/>
+				
+			</menu>
+			
+			<!-- <menu id="__menu_FieldShading" image="__img_FieldShading" label="Затенение полей" >
+				<button id="__cmd_FieldShadingOn" image="__img_FieldShading" label="всегда" onAction="MacrosOfOtherGroups_BWT20210103" />
+				<button id="__cmd_FieldShadingOff" image="__img_FieldShadingFalse" label="при выделении" onAction="MacrosOfOtherGroups_BWT20210103" />
+			</menu> -->
+			<button id="__cmd_FieldShadingOn" image="__img_FieldShading" label="Затенение полей всегда" onAction="MacrosOfOtherGroups_BWT20210103" screentip="Этот режим позволяет сразу отличать поля от обычного текста." />
+			<button id="__cmd_FieldShadingOff" image="__img_FieldShadingFalse" label="Затенение полей при выделении" onAction="MacrosOfOtherGroups_BWT20210103" screentip="Этот режим используется в Word по умолчанию." />
+						
+			<menu id="__menu_ParagraphMarks" image="__img_ParagraphMarks" label="Закладки и знаки форматирования">
+				<button id="__cmd_ParagraphMarksShow" imageMso="ParagraphMarks" label="Отобразить все" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Отобразить закладки и все знаки форматирования"
+				/>
+				<button id="__cmd_ParagraphMarksWithout" image="__img_ParagraphMarks" label="Кроме скрытого текста" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Отобразить закладки и все знаки форматирования, кроме скрытого текста"
+				/>
+				<button id="__cmd_ParagraphMarksHide" image="__img_ParagraphMarksHide" label="Скрыть все" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Скрыть закладки и все знаки форматирования"
+				/>
+			</menu>
+			
+			<!-- <control idMso="TableShowGridlines" showLabel="false" /> -->
+			
+			<checkBox id="CB_ShowPicturePlaceHolders"
+			label="Показывать замещающие рамки рисунков"
+			getPressed="checkBox_getPressed2021"
+			onAction="checkBox_onAction2021"
+			screentip="Показывать замещающие рамки рисунков"
+			supertip="Для повышения быстродействия вместо рисунков в документе будут отображаться пустые рамки
+			"
+			/>
+			
+			<control idMso="StylesManageStyles" showLabel="false" 
+			screentip="Управление стилями         "
+			supertip="Чтобы запретить прямое форматирование в текущем документе, установите флажок &quot;Ограничить форматирование разрешенными стилями&quot; на вкладке &quot;Ограничения&quot; в окне &quot;Управление стилями&quot;.
+			"
+			/>
+			
+			<menuSeparator id="__ms_DocumentTemplate" />
+			
+			<control idMso="VisualBasic" showLabel="false"/>
+			<!-- <control idMso="MacroPlay" showLabel="false" />	
+			<control idMso="MacroRecordOrStop" showLabel="false"/>
+			<control idMso="MacroRecorderPause" showLabel="false"/> -->
+			<control idMso="MacroSecurity" showLabel="true" />
+			<control idMso="DocumentTemplate" showLabel="true" />
+			
+			<!-- <menuSeparator id="__menu_Dialogs_separator_2" /> -->
+			
+			<!-- <button id="__cmd_TransformEquations" image="__img_Equation3" label="Выполнить преобразование формул" onAction="MacrosOfOtherGroups_BWT20210103" 
+			screentip="Преобразовать выделенные формулы Equation 3.0 и MathType"
+			supertip="Перед выполнением макроса обязательно прощелкайте одну формулу вручную. Это достаточно сделать один раз в текущем сеансе.
+			&#13;&#13;Это преобразование приводит формулы к одному стилю и принудительно устанавливает размеры 100% по вертикали и горизонтали.
+			&#13;&#13;Это преобразование сохраняет формат Equation 3.0, в отличие от преобразования средствами редактора MathType.
+			"
+			/> -->
+			
+			<!-- <menu id="__TransformTo" image="__img_TransformAltHAH" label="Выполнить преобразование выделения в..." >
+			
+				<button id="__cmd_TransformToH" label="разделы" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Преобразовать в разделы"
+				supertip="Преобразовать выделенный фрагмент в разделы. Заменить заголовки (1-6) и РТФ приложений на заголовки и РТФ разделов
+				"
+				/>
+				
+				<button id="__cmd_TransformToAH" label="приложения" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Преобразовать в приложения"
+				supertip="Преобразовать выделенный фрагмент в приложения. Заменить заголовки (1-6) и РТФ разделов на заголовки и РТФ приложений
+				"
+				/>
+				
+				<button id="__cmd_TransformToNoAlt" label="обычные заголовки" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Преобразовать в обычные заголовки"
+				supertip="Преобразовать выделенный фрагмент в &quot;обычный&quot; фрагмент. Заменить в выделенном фрагменте &quot;альтернативные&quot; заголовки (0-6), списки (2 шт) и РТФ на &quot;обычные&quot;
+				"
+				/>
+				
+				<button id="__cmd_TransformToAlt" label="альтернативные заголовки" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Преобразовать в альтернативные заголовки"
+				supertip="Преобразовать выделенный фрагмент в &quot;альтернативный&quot; фрагмент. Заменить в выделенном фрагменте &quot;обычные&quot; заголовки (0-6), списки (2 шт) и РТФ на &quot;альтернативные&quot;
+				"
+				/>
+			</menu> -->
+			
+		</menu>
+		</splitButton>
+		
+		<toggleButton id="TB_1" image="__img_ModeHAH"
+		onAction="checkBox_onAction2021"
+		getPressed="checkBox_getPressed2021"
+		screentip="Режим &quot;Раздел/Приложение&quot;                  " 
+		supertip="Если кнопка зажата, то используется режим &quot;Приложение&quot;, иначе - режим &quot;Раздел&quot;"
+		/>
+		
+		<buttonGroup id="__bg_ApplyLevel">
+			
+			<splitButton id="sb_ApplyLevel">
+			
+				<toggleButton id="TB_4" image="__img_ModeAlt"
+				onAction="checkBox_onAction2021"
+				getPressed="checkBox_getPressed2021"
+				screentip="Режим &quot;Обычная нумерация/Альтернативная нумерация&quot;                  " 
+				supertip="Если кнопка зажата, то используется режим &quot;Альтернативная нумерация&quot;, иначе - режим &quot;Обычная нумерация&quot;"
+				/>		
+				
+				<menu id="__menu_ApplyLevel">				
+					
+					<toggleButton id="TB_2" image="__img_ModeRemoveTrash" label="Режим &quot;Удаление мусора&quot;"
+					onAction="checkBox_onAction2021"
+					getPressed="checkBox_getPressed2021"
+					screentip="Режим &quot;Удаление мусора&quot;                  " 
+					supertip="Если кнопка зажата, то включается режим удаления пробелов и табуляций из начал абзацев, а также замена множественных пробелов на один"
+					/>
+					
+					<toggleButton id="TB_3" image="__img_ModeGoToNext" label="Режим &quot;Переход к следующему абзацу&quot;"
+					onAction="checkBox_onAction2021"
+					getPressed="checkBox_getPressed2021"
+					screentip="Режим &quot;Переход к следующему абзацу&quot;                  " 
+					supertip="Если кнопка зажата, то включается режим перехода к следующему абзацу после применения стиля"
+					/>
+					
+					<toggleButton id="TB_5" image="__img_ModeApplyLevel" label="Режим &quot;Применение уровня&quot;"
+					onAction="checkBox_onAction2021"
+					getPressed="checkBox_getPressed2021"
+					screentip="Режим &quot;Применение уровня&quot;                  " 
+					supertip="Если кнопка зажата, то включается режим &quot;Применение уровня&quot;, в котором кнопки 0-5 только применяют к выделенным абзацам уровень: основной текст или 1-5.
+					&#13;&#13;Дополнительно к этому, кнопки для применения стилей для абзацев в таблице (5 шт) и кнопки для применения основного текста (2 шт) работают как прямое форматирование по горизонтали (междустрочный интервал не меняется).
+					"
+					/>					
+					
+					<menuSeparator id="__ms_ApplyLevel" />			
+			
+					<menu id="__TransformTo" image="__img_TransformAltHAH" label="Выполнить преобразование выделения в..." >
+					
+						<button id="__cmd_TransformToH" label="разделы" onAction="MacrosOfOtherGroups_BWT20210103" 
+						screentip="Преобразовать в разделы"
+						supertip="Преобразовать выделенный фрагмент в разделы. Заменить заголовки (1-6) и РТФ приложений на заголовки и РТФ разделов
+						"
+						/>
+						
+						<button id="__cmd_TransformToAH" label="приложения" onAction="MacrosOfOtherGroups_BWT20210103" 
+						screentip="Преобразовать в приложения"
+						supertip="Преобразовать выделенный фрагмент в приложения. Заменить заголовки (1-6) и РТФ разделов на заголовки и РТФ приложений
+						"
+						/>
+						
+						<button id="__cmd_TransformToNoAlt" label="обычные заголовки" onAction="MacrosOfOtherGroups_BWT20210103" 
+						screentip="Преобразовать в обычные заголовки"
+						supertip="Преобразовать выделенный фрагмент в &quot;обычный&quot; фрагмент. Заменить в выделенном фрагменте &quot;альтернативные&quot; заголовки (0-6), списки (2 шт) и РТФ на &quot;обычные&quot;
+						"
+						/>
+						
+						<button id="__cmd_TransformToAlt" label="альтернативные заголовки" onAction="MacrosOfOtherGroups_BWT20210103" 
+						screentip="Преобразовать в альтернативные заголовки"
+						supertip="Преобразовать выделенный фрагмент в &quot;альтернативный&quot; фрагмент. Заменить в выделенном фрагменте &quot;обычные&quot; заголовки (0-6), списки (2 шт) и РТФ на &quot;альтернативные&quot;
+						"
+						/>
+						
+					</menu>
+					
+					<button id="__cmd_MdFileTextToTable" image="__img_MdFileTextToTable" label="md в таблицу" onAction="MacrosOfOtherGroups_BWT20210103" 
+					screentip="Преобразовать текст из md-файла в таблицу"					
+					supertip="Разделителем столбцов считается знак &quot;|&quot;. Нижней границей головки таблицы считаются дефисы &quot;-&quot;.
+					"
+					/>
+					
+				</menu>
+			</splitButton>
+			
+		</buttonGroup>
+		
+	</box>
+	
+	
+	
+	<separator id="__Style_separator_Headings" />
+	
+	
+	
+	<box id="__StyleBox_1_1" boxStyle="horizontal">
+		
+		<splitButton id="sb_Style_Heading_0">
+			
+			<!-- imageMso="_0" или image="__img_0" -->
+			<button id="__cmd_Style_Heading_0" image="__img_0" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Заголовок без номера.                                                                                                "
+			supertip="    ЛКМ
+			&#13;Включаемый в содержание. С новой страницы:
+			&#13;ВВЕДЕНИЕ;
+			&#13;ЗАКЛЮЧЕНИЕ;
+			&#13;СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ (в НТО перед прилож.);
+			&#13;Библиография (в ГОСТ Р 2.105-2019 после прилож.).
+			&#13;&#13;+ CTRL
+			&#13;Включаемый в содержание. В произвольном месте стр. 
+			&#13;&#13;+ SHIFT
+			&#13;Не вкл. в содержание. С новой стр.:
+			&#13;СПИСОК ИСПОЛНИТЕЛЕЙ;
+			&#13;РЕФЕРАТ;
+			&#13;СОДЕРЖАНИЕ;
+			&#13;ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ (в ГОСТ Р 2.105-2019 после обозначений);
+			&#13;ПЕРЕЧЕНЬ СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ (в ГОСТ 7.32-2017);
+			&#13;ОБОЗНАЧЕНИЯ И СОКРАЩЕНИЯ (в ГОСТ Р 2.105-2019 и ГОСТ РВ 0015-110-2018).
+			&#13;&#13;+ CTRL + SHIFT
+			&#13;Не вкл. в содержание. В произвольном месте стр.:
+			&#13;НАЗВАНИЕ ПРИЛОЖЕНИЯ - в док. по ЕСПД.
+			&#13;&#13;+ ALT
+			&#13;Альтернативный заголовок принудительно. С новой стр.		
+			&#13;&#13;+ CTRL + ALT
+			&#13;Альтернативный заг. принудит. В произвольном месте стр.		
+			&#13;&#13;+ ESC
+			&#13;Удалить поля LISTNUM из начал выделенных абзацев, не применяя стили. И удалить символ после LISTNUM: табуляцию, пробел или разрыв строки.
+			"
+			/>		
+			
+			<menu id="__menu_Style_Heading_0" screentip="Выбор заголовка без номера">
+				
+				<!-- imageMso="_0" или image="__img_0" -->
+				<button id="__cmd_Style_Heading_NoKeyPressed_0" image="__img_0"
+				label="ВВЕДЕНИЕ  /  Заголовки с новой страницы, включаемые в содержание" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Заг. без номера, с новой стр., вкл. в содержание.                                "
+				supertip="Может быть обычным или альтернативным, в зависимости от действующего режима &quot;Обычный/Альтернативный&quot;.
+				&#13;&#13;В НТО, по ГОСТ 7.32-2017:
+				&#13;-  ВВЕДЕНИЕ;
+				&#13;...
+				&#13;-  ЗАКЛЮЧЕНИЕ;
+				&#13;-  СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ (перед прилож.).
+				&#13;&#13;В ТД, по ГОСТ Р 2.105-2019, неясно (см. п. 6.1.2, 6.2.2):
+				&#13;-  (?) Обозначения и сокращения (сразу после содержания);
+				&#13;-  (?) Термины и определения (после обознач., см. п. 6.15 ГОСТ);
+				&#13;...
+				&#13;-  (?) Ссылочные нормативные документы (после прилож.);
+				&#13;-  (?) Ссылочные документы;
+				&#13;-  Библиография (включается в содержание, см. п. 6.4 ГОСТ).
+				&#13;&#13;В некоторых документах, не по ГОСТ, могут быть:
+				&#13;-  Перечень рисунков;
+				&#13;-  Перечень таблиц.
+				"
+				/>
+							
+				<button id="__cmd_Style_Heading_Ctrl_0" image="__img_Style_Heading_Ctrl_0"
+				label="Введение  /  Заголовки в произвольном месте страницы, включаемые в содержание" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Заг. без номера, в произвольном месте стр., вкл. в содержание"
+				supertip="Может быть обычным или альтернативным, в зависимости от действующего режима &quot;Обычный/Альтернативный&quot;.			
+				&#13;&#13;Используется в документах, в которых не требуется начинать введение, заключение и другие заголовки с новой страницы.
+				"
+				/>						
+				
+				<button id="__cmd_Style_Heading_Shift_0" image="__img_Style_Heading_Shift_0"
+				label="СОДЕРЖАНИЕ  /  Заголовки с новой страницы, не включаемые в содержание" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Заг. без номера, с новой стр., НЕ вкл. в содержание                                           "
+				supertip="В НТО, по ГОСТ 7.32-2017:
+				&#13;-  СПИСОК ИСПОЛНИТЕЛЕЙ;
+				&#13;-  РЕФЕРАТ;
+				&#13;-  СОДЕРЖАНИЕ;
+				&#13;-  ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ (в НТО перед сокращениями);
+				&#13;-  ПЕРЕЧЕНЬ СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ (в ГОСТ 7.32-2017);
+				&#13;-  ОБОЗНАЧЕНИЯ И СОКРАЩЕНИЯ (в ГОСТ РВ).			
+				&#13;&#13;В ТД, по ГОСТ Р 2.105-2019, неясно (см. п. 6.1.2, 6.2.2):						
+				&#13;-  (?) Обозначения и сокращения (сразу после содержания);
+				&#13;-  (?) Термины и определения (после обознач., см. п. 6.15 ГОСТ).			
+				&#13;&#13;В программном документе:
+				&#13;-  АННОТАЦИЯ.	
+				"
+				/>
+				
+				<button id="__cmd_Style_Heading_CtrlShift_0" image="__img_Style_Heading_CtrlShift_0"
+				label="НАЗВАНИЕ ПРИЛОЖЕНИЯ (по ЕСПД)  /  Заголовки в произвольном месте страницы, не включаемые в содержание" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Заг. без номера, в произвольном месте стр., НЕ вкл. в содержание             "
+				supertip="Используется для разных нужд.
+				&#13;Например, для названия приложения строго по ЕСПД.				
+				&#13;Или для особого заголовка, не включаемого в содержание.
+				"
+				/>
+				
+				<button id="__cmd_Style_HNoNumPZ" imageMso="B"
+				label="Введение ПЗ" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Особый ненумерованный заголовок, включаемый в содержание"
+				supertip="Применить стиль &quot;bwt_HNoNum0&quot; или &quot;bwt_Alt_HNN0&quot; в зависимости от режима &quot;Обычный/Альтернативный&quot;.
+				&#13;&#13;Этот стиль изначально задуман для применения исключительно к заголовку &quot;Введение&quot; в пояснительной записке: с новой страницы, отступ первой строки 1,25, включаемый в содержание.
+				&#13;&#13;В общем случае этот стиль можно использовать, если какой-то ненумерованный заголовок надо оформить не так, как остальные ненумерованные заголовки, включаемые в содержание.
+				Например, в ПЗ заголовок Введение выравнивается по левому краю, а остальные заголовки (Заключение, Список использованных источников и др.) - по центру. Вот такое странное требование может быть.
+				"
+				/>
+				
+				<menuSeparator id="menuSeparator_Style_Heading_0" />
+				
+				<button id="__cmd_Style_Heading_Esc_0" imageMso="Delete" label="Удалить LISTNUM" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Удалить LISTNUM                                      "
+				supertip="Удалить поля LISTNUM из начал выделенных абзацев, не применяя стили. И удалить символ после LISTNUM: табуляцию, пробел или разрыв строки
+				"
+				/>
+				
+			</menu>
+			
+		</splitButton>		
+		
+		<!-- imageMso="_1" или image="__img_1" -->
+		<button id="__cmd_Style_Heading_1" image="__img_1" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Заголовок 1-го уровня                                                                                                   "
+		supertip="    ЛКМ
+		&#13;Встроенный заголовок 1-го уровня.
+		&#13;&#13;+ CTRL
+		&#13;Нумерованный абзац, со свойством &quot;не отрывать от следующего&quot;.
+		&#13;&#13;+ SHIFT
+		&#13;Нумерованный абзац.		
+		&#13;&#13;+ CTRL + SHIFT
+		&#13;&quot;Спецзаголовок 1&quot; - нумерация абзацев без применения стиля, нет символа после номера (по умолчанию).
+		&#13;&#13;+ ALT
+		&#13;Заголовок, включаемый в другое содержание (альтернативный заголовок).
+		&#13;&#13;+ CTRL + ALT
+		&#13;&quot;Спецзаголовок 2&quot; - нумерация абзацев без применения стиля, табуляция после номера (по умолчанию).
+		&#13;&#13;+ ESC
+		&#13;Удалить поля LISTNUM из начал выделенных абзацев.		
+		" 
+		/>
+		<!-- &#13;&#13;+ ALT = Альтернативный заголовок (увеличен интервал перед); -->
+		
+		<!-- imageMso="_2" или image="__img_2" -->
+		<button id="__cmd_Style_Heading_2" image="__img_2" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Заголовок 2-го уровня                                                                                         "
+		supertip="Режимы работы те же, что и для заголовка 1-го уровня.		
+		" 
+		/>
+		
+		<!-- imageMso="_3" или image="__img_3" -->
+		<button id="__cmd_Style_Heading_3" image="__img_3" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Заголовок 3-го уровня                                                                                         "
+		supertip="Режимы работы те же, что и для заголовка 1-го уровня.
+		"
+		/>
+		
+		<!-- imageMso="_4" или image="__img_4" -->
+		<button id="__cmd_Style_Heading_4" image="__img_4" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Заголовок 4-го уровня                                                                                         "
+		supertip="Режимы работы те же, что и для заголовка 1-го уровня.		
+		"
+		/>		
+		
+		<!-- imageMso="_5" или image="__img_5" -->
+		<button id="__cmd_Style_Heading_5" image="__img_5" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Заголовок 5-го уровня                                                                                         "
+		supertip="Режимы работы те же, что и для заголовка 1-го уровня.
+		&#13;&#13;----
+		&#13;Запрещен по ГОСТу.		 
+		"
+		/>
+		
+		<button id="__cmd_Style_Heading_6" image="__img_CaptionLiterature" onAction="MacrosOfStyleGroup_BWT20210103" 		
+		screentip="Список литературы (список используемых источников)"
+		supertip="Фактически, это заголовок 6-го уровня. Логика работы полностью совпадает с логикой применения заголовков, за исключением сдвига по уровню (который здесь только обнуляет начальные значения).		
+		"
+		/>
+		
+		<!-- <button id="__cmd_InsertFieldDialog" image="__img_InsertFieldDialog"   onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Диалог &quot;Вставить поле&quot;."		
+		/> -->
+		
+	</box>					
+	<box id="__StyleBox_2_1" boxStyle="horizontal">
+			
+		<button id="__cmd_CaptionF" image="__img_CaptionF" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Вставить номер рисунка       " 
+		supertip="Применить стиль для рисунка, вставить название, применить стиль для названия рисунка."
+		/>
+			
+		<splitButton id="sb_CaptionT">
+		
+			<button id="__cmd_CaptionT" image="__img_CaptionT" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Вставить номер таблицы                                                                    "
+			supertip="    ЛКМ
+			&#13;Оформить/исправить короткую таблицу или исправить надпись.
+			&#13;&#13;+ CTRL
+			&#13;Оформить/исправить длинную таблицу.		
+			&#13;&#13;+ SHIFT
+			&#13;Оформить/исправить короткую таблицу с малыми полями ячейки.
+			&#13;&#13;+ CTRL + SHIFT
+			&#13;Оформить/исправить короткую таблицу с нулевыми полями ячейки.			
+			&#13;&#13;+ ESC
+			&#13;Исправить произвольную таблицу.			
+			"
+			/>
+		
+			<menu id="__menu_CaptionT">
+			
+				<button id="cmd_CaptionT_Short" image="__img_CaptionT"
+				label="Оформить короткую таблицу  /  Исправить надпись для длинной таблицы" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Оформить/исправить короткую таблицу или исправить надпись для длинной таблицы"
+				supertip="Применить табличный стиль &quot;bwt_Grid1&quot;, создать ячейку наверху таблицы и вставить туда название (если его нет).
+				&#13;&#13;Если позиция вставки в надписи, то исправить её ширину и положение, чтобы она соответствала боковым полям страницы."
+				/>
+				
+				<button id="cmd_CaptionT_Long"  image="__img_CaptionT_Long"
+				label="Оформить длинную таблицу" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Оформить/исправить длинную таблицу                           "
+				supertip="Применить табличный стиль &quot;bwt_Grid2&quot;, создать ячейку наверху таблицы и вставить туда текст &quot;Продолжение таблицы&quot; (если его нет). Создать перед таблице абзац, вставить в него надпись и т.д. (много разных операций).
+				"
+				/>
+				
+				<!-- <button id="cmd_CaptionT_RepairShort" image="__img_RepairTable1"
+				label="Исправить короткую таблицу" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Исправить короткую таблицу        "
+				supertip="Применить табличный стиль &quot;bwt_Grid1&quot;, заново оформить верхнюю ячейку таблицы."
+				/>
+				
+				<button id="cmd_CaptionT_RepairLong" image="__img_RepairTable2"
+				label="Исправить длинную таблицу" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Исправить длинную таблицу       "
+				supertip="Применить табличный стиль &quot;bwt_Grid2&quot;, заново оформить верхнюю ячейку таблицы, нарисовать нижнюю линию таблицы."
+				/> -->	
+				
+				<button id="cmd_CaptionT_3" image="__img_RepairTable3"
+				label="Оформить короткую таблицу с малыми полями ячейки" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Оформить/исправить короткую таблицу с малыми полями ячейки"
+				supertip="Применить табличный стиль &quot;bwt_Grid3&quot; (с уменьшенными верхним и нижним полями ячейки), создать ячейку наверху таблицы и вставить туда название (если его нет)."
+				/>
+				
+				<button id="cmd_CaptionT_4" image="__img_RepairTable4"
+				label="Оформить короткую таблицу с нулевыми полями ячейки" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Оформить/исправить короткую таблицу с нулевыми полями ячейки"
+				supertip="Применить табличный стиль &quot;bwt_Grid4&quot; (с нулевыми верхним и нижним полями ячейки), создать ячейку наверху таблицы и вставить туда название (если его нет)."
+				/>	
+				
+				<button id="cmd_CaptionT_RepairAny" image="__img_CaptionT_RepairAnyTable"
+				label="Исправить произвольную таблицу" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Исправить произвольную таблицу (табличный стиль не применяется)"
+				supertip="Заново оформить верхнюю ячейку таблицы и провести двойную линию, но не применять табличный стиль."
+				/>
+							
+			</menu>
+			
+		</splitButton>		
+		
+		<splitButton id="sb_CaptionEL">			
+			
+			<button id="__cmd_CaptionEL" image="__img_CaptionEL" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Вставить номер формулы. Выравнивание по Левому краю.                       "
+			supertip="    ЛКМ
+			&#13;Оформить формулу, используя табуляцию.
+			&#13;&#13;+ CTRL
+			&#13;Оформить формулу, используя сетку таблицы.
+			&#13;&#13;+ SHIFT
+			&#13;Вставить только табуляцию (не вставлять номер).
+			&#13;&#13;+ CTRL + SHIFT
+			&#13;Вставить только сетку таблицы (не вставлять номер).
+			&#13;&#13;+ ESC
+			&#13;Применить табличный стиль bwt_Grid_Eq, автоподбор по ширине, задать ширину столбцов в процентах, применить стиль bwt_Eq_R к последнему столбцу.
+			&#13;&#13;----
+			&#13;Действие клавиши CTRL определяется настройками ГСТ (см. вкладку РТФ в настройках ГСТ).
+			"
+			/>
+			
+			<menu id="__menu_CaptionEL">			
+				
+				<button id="cmd_CaptionEL_Tab" image="__img_CaptionEL" label="Оформить формулу, используя табуляцию" onAction="MacrosOfStyleGroup_BWT20210103"
+				
+				/>
+				
+				<button id="cmd_CaptionEL_Grid" image="__img_CaptionEL_Grid" label="Оформить формулу, используя сетку таблицы" onAction="MacrosOfStyleGroup_BWT20210103"
+				
+				/>
+				
+				<button id="cmd_CaptionEL_OnlyTab" image="__img_CaptionEL_OnlyTab" label="Вставить только табуляцию (без номера)" onAction="MacrosOfStyleGroup_BWT20210103"
+				
+				/>
+				
+				<button id="cmd_CaptionEL_OnlyGrid" image="__img_CaptionEL_OnlyGrid" label="Вставить только сетку таблицы (без номера)" onAction="MacrosOfStyleGroup_BWT20210103"
+				
+				/>
+				
+				<button id="cmd_CaptionEL_RepairGrid" image="__img_CaptionE_RepairGrid" label="Исправить сетку таблицы" onAction="MacrosOfStyleGroup_BWT20210103"
+				
+				/>
+				
+			</menu>
+			
+		</splitButton>		
+		
+		
+		<splitButton id="sb_CaptionEC">
+			
+			<button id="__cmd_CaptionEC" image="__img_CaptionEC" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Вставить номер формулы. Выравнивание по Центру.                                  " 
+			supertip="    ЛКМ
+			&#13;Оформить формулу, используя табуляцию.
+			&#13;&#13;+ CTRL
+			&#13;Оформить формулу, используя сетку таблицы.
+			&#13;&#13;+ SHIFT
+			&#13;Вставить только табуляции (не вставлять номер).
+			&#13;&#13;+ CTRL + SHIFT
+			&#13;Вставить только сетку таблицы (не вставлять номер).
+			&#13;&#13;+ ESC
+			&#13;Применить табличный стиль bwt_Grid_Eq, автоподбор по ширине, задать ширину столбцов в процентах, применить стиль bwt_Eq_R к последнему столбцу.
+			&#13;&#13;----
+			&#13;Действие клавиши CTRL определяется настройками ГСТ (см. вкладку РТФ в настройках ГСТ).
+			"
+			/>		
+			
+			<menu id="__menu_CaptionEC">
+			
+				<button id="cmd_CaptionEC_Tab" image="__img_CaptionEC" label="Оформить формулу, используя табуляцию" onAction="MacrosOfStyleGroup_BWT20210103"
+				
+				/>
+				
+				<button id="cmd_CaptionEC_Grid" image="__img_CaptionEC_Grid" label="Оформить формулу, используя сетку таблицы" onAction="MacrosOfStyleGroup_BWT20210103"
+				
+				/>
+				
+				<button id="cmd_CaptionEC_OnlyTab" image="__img_CaptionEC_OnlyTab" label="Вставить только табуляцию (без номера)" onAction="MacrosOfStyleGroup_BWT20210103"
+				
+				/>
+				
+				<button id="cmd_CaptionEC_OnlyGrid" image="__img_CaptionEC_OnlyGrid" label="Вставить только сетку таблицы (без номера)" onAction="MacrosOfStyleGroup_BWT20210103"
+				
+				/>
+				
+				<button id="cmd_CaptionEC_RepairGrid" image="__img_CaptionE_RepairGrid" label="Исправить сетку таблицы" onAction="MacrosOfStyleGroup_BWT20210103"
+				
+				/>
+				
+			</menu>
+			
+		</splitButton>
+		
+		<button id="__cmd_Style_L_A" image="__img_Style_L_A" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Список вручную	                                                 "
+		supertip="Применяет только абзацные стили. Существующие поля LISTNUM преобразует в обычный текст. Подвержен сдвигу по уровню.
+		&#13;&#13;    ЛКМ
+		&#13;Отступ.
+		&#13;&#13;+ CTRL
+		&#13;Не отрывать от следующего.
+		&#13;&#13;+ SHIFT
+		&#13;Выступ.		
+		"
+		/>		
+	
+	</box>
+	
+	<!-- Кнопки применения списков -->
+	<box id="__StyleBox_3_1" boxStyle="horizontal">
+		
+		<!-- <button id="__cmd_Style_Bullet" image="__img_StyleBullet" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Список &quot;дефис&quot; (стиль &quot;bwt_List_Bullet&quot;).                                                            "
+		supertip="Список типа &quot;дефис-цифра-буква&quot;, для перечислений и алгоритмов. Без использования LISTNUM.
+		&#13;&#13;    ЛКМ
+		&#13;Отступ.		
+		&#13;&#13;+ CTRL
+		&#13;Отступ, не отрывать от следующего.
+		&#13;&#13;+ SHIFT
+		&#13;Выступ.
+		&#13;&#13;+ CTRL + SHIFT
+		&#13;Выступ, не отрывать от следующего (cтиль &quot;bwt_L4_Bullet_7&quot;).
+		&#13;&#13;+ ESC
+		&#13;Преобразовать поля LISTNUM для всех пяти списков в обычный текст.
+		&#13;		
+		&#13;&#13;    По ГОСТ Р 2.105 положено использовать список типа &quot;дефис-цифра&quot; или &quot;буква-цифра&quot; (третий уровень не определен).
+		"
+		/> -->
+		
+		<button id="__cmd_Style_L_Hyph" image="__img_Style_L_Hyph" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Основной список (стиль &quot;bwt_List_Main&quot;).                                                               "
+		supertip="Список типа &quot;дефис-цифра-буква&quot;, для перечислений и алгоритмов.
+		&#13;&#13;    ЛКМ
+		&#13;Отступ.
+		&#13;&#13;+ CTRL
+		&#13;Отступ. Не отрывать от следующего.
+		&#13;&#13;+ SHIFT
+		&#13;Спецсписок, табуляция после номера.
+		&#13;&#13;+ CTRL + SHIFT
+		&#13;Спецсписок, нет символа после номера.
+		&#13;&#13;+ ALT
+		&#13;Спецсписок, пробел после номера.
+		&#13;&#13;+ ESC
+		&#13;Для выделенного фрагмента или, в частности, для всего документа преобразовать поля LISTNUM для всех пяти списков в обычный текст.
+		&#13;&#13;----		
+		&#13;По ГОСТ Р 2.105-2019 положено использовать список типа &quot;дефис-цифра&quot; или &quot;буква-цифра&quot; (третий уровень не определен).
+		"
+		/>
+		
+		<button id="__cmd_Style_L_One" image="__img_Style_L_One" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Список 1)  (стиль &quot;bwt_List_One&quot;).                                                                   "
+		supertip="Перечисления по ЕСПД. Допускается в Заключении (если нужно нумеровать результаты).
+		&#13;&#13;Действие зависит от управляющих клавиш CTRL, SHIFT, ALT и ESC (см. основной список).		
+		&#13;&#13;----		
+		&#13;Список типа 1) соответствует ЕСПД, но не соответствует ЕСКД.
+		"
+		/>
+					
+		<button id="__cmd_Style_L_NoDot" image="__img_Style_L_NoDot" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Примечания в основном тексте (стиль &quot;bwt_List_N&quot;).                                                "
+		supertip="Действие зависит от управляющих клавиш CTRL, SHIFT, ALT и ESC (см. основной список).
+		"
+		/>
+		
+		<button id="__cmd_Style_L_Dot" image="__img_Style_L_Dot" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Примечания в таблице (стиль &quot;bwt_List_T&quot;).                                                           "
+		supertip="Действие зависит от управляющих клавиш CTRL, SHIFT, ALT и ESC (см. основной список).	
+		"
+		/>
+		
+		<button id="__cmd_Style_L_Dash" image="__img_Style_L_Dash" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Пользовательский список (стиль &quot;bwt_List_X&quot;).                                                 "
+		supertip="Настраивается пользователем. По умолчанию список типа &quot;буква-цифра&quot;, который не рекомендуется использовать, т.к. он подразумевает наличие ссылок на него.
+		&#13;&#13;Действие зависит от управляющих клавиш CTRL, SHIFT, ALT и ESC (см. основной список).
+		"
+		/>	
+		
+		<button id="__cmd_ShiftToLeft" image="__img_ShiftToLeft" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Сдвиг влево.                                       "
+		supertip="Отличается от сдвига вправо направлением.
+		&#13;&#13;Второе отличие: умный сдвиг влево для списков выбирает все номера по порядку (удаляет начальные значения у всех полей LISTNUM, начиная со второго).
+		&#13;&#13;+ ALT
+		&#13;Преобразовать выделенный фрагмент в &quot;обычный&quot; фрагмент. Заменить в выделенном фрагменте &quot;альтернативные&quot; заголовки (0-6), списки (2 шт) и РТФ на &quot;обычные&quot;.
+		"
+		/>
+		
+		<button id="__cmd_ShiftToRight" image="__img_ShiftToRight" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Сдвиг вправо.                                                                    "
+		supertip="    ЛКМ
+		&#13;Сдвиг по уровню.
+		&#13;&#13;+ CTRL
+		&#13;Сдвиг по начальному значению.
+		&#13;&#13;+ SHIFT
+		&#13;Сдвиг по стилю.				
+		&#13;&#13;+ CTRL + SHIFT
+		&#13;Умный сдвиг по начальному значению.
+		&#13;&#13;+ ALT
+		&#13;Преобразовать выделенный фрагмент в &quot;альтернативный&quot; фрагмент. Заменить в выделенном фрагменте &quot;обычные&quot; заголовки (0-6), списки (2 шт) и РТФ на &quot;альтернативные&quot;.
+		&#13;&#13;----
+		&#13;Умный сдвиг для заголовков переходит к номерам, следующим за запрещенными, а для списков - исправляет весь список целиком (т.е. исключает запрещенные по ГОСТу буквы).		
+		&#13;&#13;Действие умного сдвига определяется настройками ГСТ (см. вкладку &quot;Сдвиги&quot;).
+		"
+		/>
+			
+	</box>
+	
+	
+	<separator id="__Style_separator_Body" />
+	
+	
+	<box id="__box_StyleGallery" boxStyle="horizontal">	
+		<control idMso="StyleGalleryClassic" />
+		<button id="__cmd_StyleBase" image="__img_StyleBase" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Очистка.                                                                             "
+		supertip="    ЛКМ
+		&#13;Очистить формат, применить базовый стиль.		
+		&#13;&#13;+ CTRL
+		&#13;Только очистить формат.
+		&#13;&#13;+ SHIFT
+		&#13;Только базовый стиль.		
+		&#13;&#13;+ ESC
+		&#13;Базовый стиль + Удалить поля LISTNUM из начал выделенных абзацев.
+		"
+		/>
+	</box>		
+	
+	<box id="__box_StyleBody" boxStyle="horizontal">
+		<button id="__cmd_StyleBodyText" image="__img_StyleBodyText" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Основной текст.                                                                                       "
+		supertip="    ЛКМ
+		&#13;Основной текст.
+		&#13;&#13;+ CTRL
+		&#13;То же + не отрывать от следующего.
+		&#13;&#13;+ SHIFT
+		&#13;Абзац с отступом первой строки внутри списка.	
+		&#13;&#13;+ CTRL + SHIFT
+		&#13;То же + не отрывать от следующего.			
+		&#13;&#13;+ ESC
+		&#13;То же, что ЛКМ + удалить поля LISTNUM из начал выделенных абзацев.
+		"
+		/>				
+		<button id="__cmd_StyleBT_NoInd" image="__img_StyleBT_NoInd" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Основной текст без отступа.                              "
+		supertip="    ЛКМ
+		&#13;Основной текст после формулы, если он в том же абзаце.
+		&#13;&#13;+ CTRL
+		&#13;То же + не отрывать от следующего.	
+		&#13;&#13;+ SHIFT
+		&#13;Абзац без отступа строки внутри списка.
+		&#13;&#13;+ CTRL + SHIFT
+		&#13;То же + не отрывать от следующего.		
+		&#13;&#13;+ ESC
+		&#13;То же, что ЛКМ + удалить поля LISTNUM из начал выделенных абзацев.
+		"
+		/>
+				
+		<button id="__cmd_StyleBeforeT" image="__img_StyleBeforeT" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Абзац перед объектом, шрифт 1 пт.                                                                "
+		supertip="    ЛКМ
+		&#13;Интервал перед, не отрывать от следующего.
+		&#13;&#13;+ SHIFT		
+		&#13;Уменьшенный интервал перед, не отрывать от следующего.
+		&#13;&#13;+ ALT		
+		&#13;То же, что ЛКМ, но также применить знаковый стиль для скрытия списков &quot;bwt__HideList&quot;.
+		&#13;&#13;----
+		&#13;Используется для создания интервала перед таблицей, перед и после формулы и др.
+		"
+		/>
+		
+		<!-- <menu id="__menu_StyleBeforeT">
+			<button id="cmd_StyleBeforeT2" />	
+		</menu> -->
+		
+		<button id="__cmd_StyleAfterT" image="__img_StyleAfterT" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Абзац после таблицы или после оглавления, шрифт 1 пт.                                                                "
+		supertip="    ЛКМ
+		&#13;Интервал после (абзац после таблицы).		
+		&#13;&#13;+ CTRL
+		&#13;Абзац с новой страницы (абзац после оглавления).
+		&#13;&#13;+ SHIFT
+		&#13;Уменьшенный интервал после.		
+		&#13;&#13;+ ALT		
+		&#13;Интервал перед (абзац после таблицы или после оглавления).
+		&#13;&#13;----
+		&#13;Вариант ЛКМ рекомендуется применять к абзацу после каждой таблицы. При этом в левой нижней ячейке таблицы последний абзац НЕ должен иметь свойство &quot;не отрывать от следующего&quot;, чтобы таблица не прилипала к абзацу.
+		"
+		/>
+		
+		<!-- <menu id="__menu_StyleAfterT">
+			<button id="cmd_StyleAfterT2" />	
+		</menu> -->
+				
+		
+		
+		<splitButton id="sb_StyleNE">
+		
+			<button id="__cmd_StyleNE" image="__img_StyleNote1" onAction="MacrosOfOtherGroups_BWT20210103"		
+			screentip="Примечание или пример	                                                     "
+			supertip="Применяет абзацные стили для примечаний и примеров. Существующие поля LISTNUM в началах абзацев преобразует в обычный текст.
+			&#13;&#13;Согласно ГОСТ Р 2.105-2019 примечания и примеры выделяют уменьшенным размером шрифта, слово «Примечание» выделяют р а з р я д к о й, примеры выделяют полужирным курсивом.
+			&#13;&#13;    ЛКМ
+			&#13;Примечание.
+			&#13;&#13;+ CTRL
+			&#13;Примечание. Не отрывать от следующего.
+			&#13;&#13;+ SHIFT
+			&#13;Пример.
+			&#13;&#13;+ CTRL + SHIFT
+			&#13;Пример. Не отрывать от следующего.		
+			"
+			/>
+			
+			<menu id="__menu_StyleNE">
+			
+				<button id="__cmdStyleNote1" image="__img_StyleNote1" label="Примечание" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Примечание	                                                     "
+				supertip="Применить абзацный стиль для примечаний, без свойства &quot;не отрывать от следующего&quot;. Преобразовать LISTNUM в обычный текст.
+				"			
+				/>
+				
+				<button id="__cmdStyleNote2" image="__img_StyleNote2" label="Примечание. Не отрывать от следующего" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Примечание. Не отрывать от следующего	                    "
+				supertip="Применить абзацный стиль для примечаний, со свойством &quot;не отрывать от следующего&quot;. Преобразовать LISTNUM в обычный текст.
+				"			
+				/>
+			
+				<button id="__cmdStyleExample1" image="__img_StyleExample1" label="Пример" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Пример	                                                         "
+				supertip="Применить абзацный стиль для примеров, без свойства &quot;не отрывать от следующего&quot;. Преобразовать LISTNUM в обычный текст.
+				"			
+				/>
+				
+				<button id="__cmdStyleExample2" image="__img_StyleExample2" label="Пример. Не отрывать от следующего" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Пример. Не отрывать от следующего	                         "
+				supertip="Применить абзацный стиль для примеров, со свойством &quot;не отрывать от следующего&quot;. Преобразовать LISTNUM в обычный текст.
+				"			
+				/>
+				
+				<menuSeparator id="__ms_FootnoteText" />
+				
+				<button id="__cmd_FootnoteText" label="Текст сноски" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Применить встроенный стиль &quot;Текст сноски&quot;"						
+				/>
+			
+			</menu>
+		
+		</splitButton>
+		
+	</box>
+	
+	<box id="__box_Equation3" boxStyle="horizontal">		
+		
+		<!-- <button id="__cmd_FieldShading" image="__img_FieldShading" onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Затенение полей.                                                             "
+		supertip="    ЛКМ
+		&#13;Затенять всегда.		
+		&#13;&#13;+ CTRL
+		&#13;Затенять при выделении (этот режим используется в Word по умолчанию).
+		"
+		/>
+		
+		<button id="__cmd_ParagraphMarks" image="__img_ParagraphMarks" onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Закладки и знаки форматирования.                                                                "
+		supertip="    ЛКМ
+		&#13;Отобразить закладки и все знаки форматирования, кроме скрытого текста.
+		&#13;&#13;+ CTRL
+		&#13;Скрыть закладки и все знаки форматирования.
+		&#13;&#13;+ SHIFT
+		&#13;Отобразить закладки и все знаки форматирования.		
+		&#13;&#13;    Наличие скрытого текста в документе вызывает сдвиги текста при включении и отключении знаков форматирования. Используйте эту кнопку, чтобы избежать этого.
+		"
+		/> -->
+		
+		
+		<splitButton id="__sb_Style_Char">
+			
+			<button id="__cmd_Style_Char" image="__img_Style_Char" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Применить знаковый стиль                                                                             "
+			supertip="    ЛКМ
+			&#13;Стиль &quot;bwt__C1&quot; (Р а з р е ж е н н ы й).		
+			&#13;&#13;+ CTRL
+			&#13;Стиль &quot;bwt__C2&quot; (Уплотненный).
+			&#13;&#13;+ SHIFT
+			&#13;Стиль &quot;bwt__C3&quot; (создайте).
+			&#13;&#13;+ CTRL + SHIFT
+			&#13;Стиль &quot;bwt__C4&quot; (создайте).
+			&#13;&#13;+ ALT
+			&#13;Стиль &quot;bwt__HideList&quot; (скрытый для списков).
+			&#13;&#13;+ CTRL + ALT
+			&#13;Стиль &quot;bwt__HideRef&quot; (скрытый для перекрестных ссылок).
+			&#13;&#13;+ ESC
+			&#13;Основной шрифт абзаца.		
+			&#13;
+			&#13;&#13;Обратите внимание, что в названии знакового стиля используется два знака подчеркивания.
+			"
+			/>
+			
+			<menu id="__menu_Style_Char">
+				
+				<button id="__cmd_Style_CharNoKeyPressed" image="__img_Style_Char"
+				label="Р а з р е ж е н н ы й" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Применить знаковый стиль &quot;bwt__C1&quot;"
+				supertip="Для слова Примечание.
+				"
+				/>
+				
+				<button id="__cmd_Style_CharCtrl" image="__img_Style_Char2"
+				label="Уплотненный" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Применить знаковый стиль &quot;bwt__C2&quot;"				
+				supertip="Стиль &quot;bwt__C2&quot;. Уплотненный на 0,5 пт для слова where в пояснениях к формулам.
+				"
+				/>
+				
+				<button id="__cmd_Style_CharShift" image="__img_Style_Char3"
+				label="bwt__C3 (создайте)" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Применить знаковый стиль &quot;bwt__C3&quot;"
+				supertip="Стиль &quot;bwt__C3&quot; создается пользователем для своих нужд.
+				&#13;&#13;Обратите внимание: в названии стиля два знака подчеркивания."
+				/>
+				
+				<button id="__cmd_Style_CharCtrlShift" image="__img_Style_Char4"
+				label="bwt__C4 (создайте)" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Применить знаковый стиль &quot;bwt__C4&quot;"
+				supertip="Стиль &quot;bwt__C4&quot; создается пользователем для своих нужд.
+				&#13;&#13;Обратите внимание: в названии стиля два знака подчеркивания."
+				/>
+				
+				<button id="__cmd_Style_CharAlt" image="__img_Style_Char_HideList"
+				label="bwt__HideList" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Применить знаковый стиль &quot;bwt__HideList&quot;"
+				supertip="Стиль &quot;bwt__HideList&quot; (скрытый для списков) можно использовать для скрытия некоторых полей LISTNUM."
+				/>
+				
+				<button id="__cmd_Style_CharCtrlAlt" image="__img_Style_Char_HideRef"
+				label="bwt__HideRef" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Применить знаковый стиль &quot;bwt__HideRef&quot;"
+				supertip="Стиль &quot;bwt__HideRef&quot; (скрытый для перекрестных ссылок) можно использовать для скрытия перекрестных ссылок."				
+				/>
+				
+				
+				<button id="__cmd_Style_CharEsc" image="__img_Style_NormalFont"
+				label="Очистить стиль знака" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Удалить пометку знаковым стилем"
+				supertip="Команда Selection.ClearCharacterStyle удаляет пометку стилем знака, но сохраняет прямое форматирование (например, размер шрифта)."
+				/>
+				
+				<control idMso="ClearFormatting" />
+				
+				<menuSeparator id="__ms_ApplyTerm" />
+				
+				<button id="__cmd_ApplyTermStyleInParagraphs" image="__img_Style_Term"
+				label="Выделить термины в терминологических статьях" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Применить знаковый стиль &quot;bwt__cTerm&quot; к терминам"
+				supertip="В выделенной области обработать абзацы. Если в абзаце есть двоеточие, то весь тект до этого двоеточия выделяется стилем &quot;bwt__cTerm&quot;.
+				"
+				/>		
+				
+				<menuSeparator id="__ms_ApplyFont" />
+				
+				<button id="__cmd_Apply01pt" image="__img_Apply01pt" label="Шрифт 1 пт" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Применить шрифт 1 пт"
+				supertip="Прямое форматирование"
+				/>
+				
+				<button id="__cmd_Apply05pt" image="__img_Apply05pt" label="Шрифт 5 пт" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Применить шрифт 5 пт"
+				supertip="Прямое форматирование"
+				/>
+				
+				<button id="__cmd_Apply06pt" image="__img_Apply06pt" label="Шрифт 6 пт" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Применить шрифт 6 пт"
+				supertip="Прямое форматирование"
+				/>
+				
+				<button id="__cmd_Apply07pt" image="__img_Apply07pt" label="Шрифт 7 пт" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Применить шрифт 7 пт"
+				supertip="Прямое форматирование"
+				/>
+				
+				<button id="__cmd_Apply08pt" image="__img_Apply08pt" label="Шрифт 8 пт" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Применить шрифт 8 пт"
+				supertip="Прямое форматирование"
+				/>
+			
+				<button id="__cmd_Apply09pt" image="__img_Apply09pt" label="Шрифт 9 пт" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Применить шрифт 9 пт"
+				supertip="Прямое форматирование.
+				&#13;&#13;По ГОСТ нельзя использовать шрифт меньше 10 пт.
+				"
+				/>
+				
+				<button id="__cmd_Apply10pt" image="__img_Apply10pt" label="Шрифт 10 пт" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Применить шрифт 10 пт"
+				supertip="Прямое форматирование.
+				&#13;&#13;В п. 5.1.1 ГОСТ Р 2.105-2019 написано: Допускается использование шрифта размером 13 и 11 для основного текста и размером 12 и 10 для приложений, примечаний, сносок и примеров соответственно.
+				&#13;&#13;Т.е. если основной текст 14 или 13 пт, то примечания 12 пт.
+				&#13;&#13;А если основной текст 11 пт, то примечания 10 пт.
+				"
+				/>
+				
+				<button id="__cmd_Apply11pt" image="__img_Apply11pt" label="Шрифт 11 пт" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Применить шрифт 11 пт"
+				supertip="Прямое форматирование"
+				/>
+				
+				<button id="__cmd_Apply12pt" image="__img_Apply12pt" label="Шрифт 12 пт" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Применить шрифт 12 пт"
+				supertip="Прямое форматирование.
+				&#13;&#13;В п. 5.1.1 ГОСТ Р 2.105-2019 написано: Используют Times New Roman или Arial размером 14 для основного текста и размером 12 для приложений, примечаний, сносок и примеров.
+				"
+				/>
+		
+				<button id="__cmd_Apply13pt" image="__img_Apply13pt" label="Шрифт 13 пт" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Применить шрифт 13 пт"
+				supertip="Прямое форматирование				
+				"
+				/>
+				
+				<button id="__cmd_Apply14pt" image="__img_Apply14pt" label="Шрифт 14 пт" onAction="MacrosOfOtherGroups_BWT20210103"
+				screentip="Применить шрифт 14 пт"
+				supertip="Прямое форматирование"
+				/>
+				
+				<menuSeparator id="__ms_ApplyBold" />				
+
+				<button id="__cmd_HotkeyToggleBold" imageMso="Bold" onAction="MacrosOfOtherGroups_BWT20210103"
+						screentip="Полужирный (Ctrl+B)"
+						supertip="Применение полужирного начертания к тексту.
+						&#13;&#13;Это макрос A_HotkeyToggleBold.
+						"
+						/>
+
+				<button id="__cmd_HotkeyToggleItalic" imageMso="Italic" onAction="MacrosOfOtherGroups_BWT20210103" 
+						screentip="Курсив (Ctrl+I)"
+						supertip="Применение курсивного начертания к тексту.
+						&#13;&#13;Это макрос A_HotkeyToggleItalic."
+						/>
+
+				<button id="__cmd_HotkeyUnderline" imageMso="Underline" onAction="MacrosOfOtherGroups_BWT20210103"
+						screentip="Подчеркнутый"
+						supertip="Подчеркнуть текст одинарной линией или убрать подчеркивание.
+						&#13;&#13;Это макрос A_HotkeyUnderline."
+						/>
+
+				<button id="__cmd_HotkeyStrikethrough" imageMso="Strikethrough" onAction="MacrosOfOtherGroups_BWT20210103"
+						screentip="Зачеркнутый"
+						supertip="Зачеркивание текста линией.
+						&#13;&#13;Это макрос A_HotkeyStrikethrough."
+						/>
+
+				<button id="__cmd_HotkeyToggleSubscript" imageMso="Subscript" onAction="MacrosOfOtherGroups_BWT20210103"
+						screentip="Подстрочный (Ctrl+=)"
+						supertip="Ввод маленьких букв ниже опорной линии текста.
+						&#13;&#13;Это макрос A_HotkeyToggleSubscript."
+						/>
+
+				<button id="__cmd_HotkeyToggleSuperscript" imageMso="Superscript" onAction="MacrosOfOtherGroups_BWT20210103"
+						screentip="Надстрочный (Ctrl+Shift++)"
+						supertip="Ввод маленьких букв выше опортной линии текста.
+						&#13;&#13;Это макрос A_HotkeyToggleSuperscript."
+						/>
+				
+			</menu>
+			
+		</splitButton>
+		
+		
+		<buttonGroup id="__bg_Equation3">
+			
+			<splitButton id="sb_Equation3">
+				<button id="__cmd_Equation3" image="__img_Equation3" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Вставить формулу Microsoft Equation 3.0 или MathType                 "
+				supertip="Если установлен MathType, то вставляется формула MathType, иначе Equation 3.0.
+				&#13;&#13;В любой версии или обновлении Office, начиная с 2018 года, Equation 3.0 отсутствует, т.к. в нем обнаружена уязвимость к вирусам.
+				&#13;&#13;+ CTRL - выполнить преобразование формул.
+				"
+				/>
+				
+				<menu id="__menu_sbEquation3" screentip="Выбор действия" >
+					
+					<button id="__cmd_Equation3_replica" image="__img_Equation3"
+					label="Вставить формулу Microsoft Equation 3.0 или MathType" onAction="MacrosOfOtherGroups_BWT20210103" 
+					screentip="Вставить формулу Microsoft Equation 3.0 или MathType                 "
+					supertip="Если установлен MathType, то вставляется формула MathType, иначе Equation 3.0.
+					&#13;&#13;В любой версии или обновлении Office, начиная с 2018 года, Equation 3.0 отсутствует, т.к. в нем обнаружена уязвимость к вирусам.
+					&#13;&#13;+ CTRL - выполнить преобразование формул.
+					"
+					/>
+					
+					<button id="__cmd_TransformEquations" image="__img_Transform_Equation3"
+					label="Выполнить преобразование формул" onAction="MacrosOfOtherGroups_BWT20210103" 
+					screentip="Преобразовать выделенные формулы Equation 3.0 и MathType"
+					supertip="Это преобразование приводит формулы к одному стилю и принудительно устанавливает размеры 100% по вертикали и горизонтали.				
+					&#13;&#13;Это преобразование сохраняет формат Equation 3.0, в отличие от преобразования средствами редактора MathType.
+					&#13;&#13;Перед выполнением макроса обязательно прощелкайте одну формулу вручную. Это достаточно сделать один раз в текущем сеансе.
+					"
+					/>				
+				</menu>	
+				
+			</splitButton>
+		
+		</buttonGroup>
+		
+		<!-- <splitButton id="__sb_Equation3">
+			<button id="__cmd_Equation3" image="__img_Equation3" onAction="MacrosOfOtherGroups_BWT20210103" 
+			screentip="Вставить формулу Microsoft Equation 3.0 или MathType                 "
+			supertip="Если установлен MathType, то вставляется формула MathType, иначе Equation 3.0.
+			&#13;&#13;В любой версии или обновлении Office, начиная с 2018 года, Equation 3.0 отсутствует, т.к. в нем обнаружена уязвимость к вирусам.
+			&#13;&#13;		
+			&#13;&#13;ALT + F9 - вкл/откл кодов всех полей.
+			"
+			/>
+			<menu id="__menu_sbEquation3" screentip="Выбор действия" >
+				<button id="__cmd_TransformEquations" label="Выполнить преобразование формул" onAction="MacrosOfOtherGroups_BWT20210103" 
+				screentip="Преобразовать выделенные формулы Equation 3.0 и MathType"
+				supertip="Перед выполнением макроса обязательно прощелкайте одну формулу вручную. Это достаточно сделать один раз в текущем сеансе.
+				&#13;&#13;Это преобразование приводит формулы к одному стилю и принудительно устанавливает размеры 100% по вертикали и горизонтали.
+				&#13;&#13;Это преобразование сохраняет формат Equation 3.0, в отличие от преобразования средствами редактора MathType.
+				"
+				/>				
+			</menu>			
+		</splitButton> -->
+
+		
+		
+		
+		<!-- <control idMso="EquationInsertGallery" showLabel="false"/> -->
+		<control idMso="EquationInsertNew" showLabel="false"/>
+		<!-- <control idMso="InsertBuildingBlocksEquationsGallery" showLabel="false"/> -->
+
+		<control idMso="SymbolInsertGallery" showLabel="false"/>
+		
+		
+		
+	</box>
+		
+	
+	<separator id="__Style_Table_Caption" />
+	
+	
+	<box id="__box_Style_Table_Caption" boxStyle="horizontal">
+			
+		<splitButton id="__sb_Style_ShortTableCaption">
+			
+			<button id="__cmd_StyleTableCaption" image="__img_StyleTableCaption" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Стиль для названия короткой таблицы                                                                     "
+			supertip="    ЛКМ
+			&#13;Название таблицы.
+			&#13;&#13;+ CTRL
+			&#13;Название таблицы, не включаемое в перечень таблиц, или название таблицы в отдельной строке, согласно советскому стилю оформления.
+			&#13;&#13;+ SHIFT
+			&#13;Для текста типа &quot;Продолжение таблицы&quot;.
+			&#13;&#13;+ CTRL + SHIFT
+			&#13;Для текста типа &quot;Размеры в миллиметрах&quot;.		
+			"
+			/>
+			
+			<menu id="__menu_ShortTableCaptionStyle">
+				<button id="__cmd_StyleTableCaptionT0" image="__img_StyleTableCaptionT0"
+				label="T0 - Название таблицы с нулевым интервалом перед" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Дополнительный стиль для названия таблицы"
+				supertip="    Стиль, включаемый в Перечень таблиц (этот Перечень создается с помощью диалога  &quot;Вставить поле&quot;).
+				&#13;&#13;Этот стиль предназначен для применения к абзацу сразу после разрыва раздела.
+				"
+				/>
+				<button id="__cmd_StyleTableCaptionNoKeyPressed" image="__img_StyleTableCaption"
+				label="Название таблицы" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Стиль для названия таблицы"
+				supertip="Стиль, включаемый в Перечень таблиц (этот Перечень создается с помощью диалога  &quot;Вставить поле&quot;)"
+				/>
+				<button id="__cmd_StyleTableCaptionCtrl" image="__img_StyleTableCaptionT2"				
+				label="... в отдельной строке  /  ... не включаемое в Перечень таблиц" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Стиль, не включаемый в Перечень таблиц"
+				supertip="Этот стиль применяется к названию таблицы, не включаемой в Перечень таблиц, или к названию таблицы в отдельной строке, согласно советскому стилю оформления"
+				/>
+				<button id="__cmd_StyleTableCaptionShift" image="__img_StyleTableCaptionT3"
+				label="Текст &quot;Продолжение таблицы&quot;" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Стиль для текста типа &quot;Продолжение таблицы...&quot;"
+				supertip="Если использовать этот стиль, то потом можно быстро изменить оформление текста &quot;Продолжение таблицы...&quot; во всех таблицах, в случае необходимости."
+				/>
+				<button id="__cmd_StyleTableCaptionCtrlShift" image="__img_StyleTableCaptionT4"
+				label="Текст &quot;Размеры в миллиметрах&quot;" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Стиль для текста типа &quot;Размеры в миллиметрах&quot;"
+				supertip="Применение этого стиля избавляет от необходимости использовать прямое форматирование."
+				/>
+				
+				
+			</menu>
+		
+		</splitButton>
+		
+		<splitButton id="__sb_Style_LongTableCaption">
+		
+			<button id="__cmd_StyleTableCaption2" image="__img_StyleTableCaption2" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Стиль для названия длинной таблицы                                                                     "
+			supertip="    ЛКМ
+			&#13;Истинное название длинной таблицы (шрифт 1 пт). Используется для привязки надписи при оформлении длинных таблиц.
+			&#13;&#13;+ CTRL
+			&#13;Шрифт 1 пт.		
+			&#13;&#13;+ SHIFT
+			&#13;Названия таблицы в надписи (text box), которая используется для оформления длинной таблицы.
+			&#13;&#13;+ CTRL + SHIFT
+			&#13;Половинный размер шрифта (обычно 6 или 7 пт).
+			&#13;&#13;+ ALT		
+			&#13;То же, что CTRL, но также применить знаковый стиль для скрытия списков &quot;bwt__HideList&quot;.
+			"
+			/>
+			
+			<menu id="__menu_LongTableCaptionStyle">
+				<button id="__cmd_StyleTableCaption2NoKeyPressed" image="__img_StyleTableCaption2"
+				label="Истинное название длинной таблицы (шрифт 1 пт)" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Истинное название длинной таблицы (шрифт 1 пт)"
+				supertip="Это истинное название закрыто сверху надписью."
+				/>
+				<button id="__cmd_StyleTableCaption2Ctrl" image="__img_StyleTableCaption2"
+				label="... не включаемое в Перечень таблиц (шрифт 1 пт)" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Используется в случае, если таблицу надо исключить из Перечня таблиц. Это сделано по аналогии с короткой таблице, но на практике вряд ли потребуется"
+				supertip=" "
+				/>
+				<button id="__cmd_StyleTableCaption2Shift" image="__img_StyleTableCaption2"
+				label="Название таблицы в надписи для длинной таблицы" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Названия таблицы в надписи (text box), которая используется для оформления длинной таблицы"
+				supertip="Истинное название таблицы сверху закрыто надписью"
+				/>
+				<button id="__cmd_StyleTableCaption2CtrlShift" image="__img_StyleTableCaption2"
+				label="Абзацы для подгонки интервала перед таблицей (шрифт 6 или 7 пт)" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Половинный размер шрифта (обычно 6 или 7 пт)"
+				supertip="Высота надписи, закрывающей истинное название таблицы, может быть разной. Иногда необходимо увеличить расстояние таблицы от текста"
+				/>
+				<button id="__cmd_StyleTableCaption2Alt" image="__img_StyleTableCaption2"
+				label="Применить стиль &quot;bwt_Caption_T6&quot; (шрифт 1 пт), затем стиль для скрытия списков &quot;bwt__HideList&quot;" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Применить шрифт 1 пт. Применить знаковый стиль для скрытия списков &quot;bwt__HideList&quot;"
+				supertip="Можно использовать в случае, если в документе 1-й раздел имеет номер 2 или выше. Однако удобнее воспользоваться макросами на вкладке &quot;Обработка&quot; в настройках ГСТ"
+				/>
+			</menu>
+		
+		</splitButton>
+		
+	</box>
+	
+	<box id="__box_Style_TableL" boxStyle="horizontal">
+		<button id="__cmd_StyleTable_L" image="__img_StyleTableL" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Стиль для абзацев в таблице, выравнивание по левому краю"
+		supertip="    ЛКМ
+		&#13;Отрывать от следующего.
+		&#13;&#13;+ CTRL
+		&#13;Не отрывать от следующего.		
+		&#13;&#13;+ ALT
+		&#13;по левому краю (прямое форматирование).
+		"
+		/>				
+		<button id="__cmd_StyleTable_C" image="__img_StyleTableC" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Стиль для абзацев в таблице, выравнивание по центру"
+		supertip="    ЛКМ
+		&#13;Отрывать от следующего.
+		&#13;&#13;+ CTRL
+		&#13;Не отрывать от следующего.		
+		&#13;&#13;+ ALT
+		&#13;по центру (прямое форматирование).
+		"
+		/>
+		
+		<splitButton id="sb_ApplyMemoryFont">
+		
+			<button id="__cmd_StyleTable_R" image="__img_StyleTableR" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Стиль для абзацев в таблице, выравнивание по правому краю."
+			supertip="    ЛКМ
+			&#13;Отрывать от следующего.		
+			&#13;&#13;+ CTRL
+			&#13;Не отрывать от следующего.		
+			&#13;&#13;+ ALT
+			&#13;по правому краю (прямое форматирование).
+			"
+			/>
+			
+			<menu id="__menu_ApplyMemoryFont">
+			
+				<button id="__cmd_ApplyMemoryFont00pt" image="__img_ApplyMemory00pt"
+				label="Не применять шрифт к таблицам" onAction="MacrosOfStyleGroup_BWT20210103" 
+				screentip="Отключить режим  &quot;Применять шрифт к таблицам&quot;"
+				supertip="Применить к текущему выделению &quot;Основной шрифт абзаца&quot; и отключить режим &quot;Применять шрифт к таблицам&quot;
+				"		
+				/>
+				
+				<button id="__cmd_ApplyMemoryFont08pt" image="__img_ApplyMemory08pt"
+				label="Применять 8 пт к таблицам" onAction="MacrosOfStyleGroup_BWT20210103" 
+				screentip="Включить режим &quot;Применять 8 пт к таблицам&quot;"
+				supertip="Применить к текущему выделению шрифт 8 пт и включить режим &quot;Применять 8 пт к таблицам&quot;.
+				&#13;&#13;В этом режиме, после применения стиля для абзацев в таблице, применяется шрифт 8 пт ко всем абзацам, которые хотя бы частично попали в выделение.
+				"		
+				/>
+				
+				<button id="__cmd_ApplyMemoryFont09pt" image="__img_ApplyMemory09pt"
+				label="Применять 9 пт к таблицам" onAction="MacrosOfStyleGroup_BWT20210103" 
+				screentip="Включить режим &quot;Применять 9 пт к таблицам&quot;"
+				supertip="Применить к текущему выделению шрифт 9 пт и включить режим &quot;Применять 9 пт к таблицам&quot;.
+				&#13;&#13;В этом режиме, после применения стиля для абзацев в таблице, применяется шрифт 9 пт ко всем абзацам, которые хотя бы частично попали в выделение.
+				"		
+				/>
+				
+				<button id="__cmd_ApplyMemoryFont10pt" image="__img_ApplyMemory10pt"
+				label="Применять 10 пт к таблицам" onAction="MacrosOfStyleGroup_BWT20210103" 
+				screentip="Включить режим &quot;Применять 10 пт к таблицам&quot;"
+				supertip="Применить к текущему выделению шрифт 10 пт и включить режим &quot;Применять 10 пт к таблицам&quot;.
+				&#13;&#13;В этом режиме, после применения стиля для абзацев в таблице, применяется шрифт 10 пт ко всем абзацам, которые хотя бы частично попали в выделение.
+				"		
+				/>
+				
+				<button id="__cmd_ApplyMemoryFont11pt" image="__img_ApplyMemory11pt"
+				label="Применять 11 пт к таблицам" onAction="MacrosOfStyleGroup_BWT20210103" 
+				screentip="Включить режим &quot;Применять 11 пт к таблицам&quot;"
+				supertip="Применить к текущему выделению шрифт 11 пт и включить режим &quot;Применять 11 пт к таблицам&quot;.
+				&#13;&#13;В этом режиме, после применения стиля для абзацев в таблице, применяется шрифт 11 пт ко всем абзацам, которые хотя бы частично попали в выделение.
+				"		
+				/>
+				
+				<button id="__cmd_ApplyMemoryFont12pt" image="__img_ApplyMemory12pt"
+				label="Применять 12 пт к таблицам" onAction="MacrosOfStyleGroup_BWT20210103" 
+				screentip="Включить режим &quot;Применять 12 пт к таблицам&quot;"
+				supertip="Применить к текущему выделению шрифт 12 пт и включить режим &quot;Применять 12 пт к таблицам&quot;.
+				&#13;&#13;В этом режиме, после применения стиля для абзацев в таблице, применяется шрифт 12 пт ко всем абзацам, которые хотя бы частично попали в выделение.
+				"		
+				/>
+				
+				<button id="__cmd_ApplyMemoryFont13pt" image="__img_ApplyMemory13pt"
+				label="Применять 13 пт к таблицам" onAction="MacrosOfStyleGroup_BWT20210103" 
+				screentip="Включить режим &quot;Применять 13 пт к таблицам&quot;"
+				supertip="Применить к текущему выделению шрифт 13 пт и включить режим &quot;Применять 13 пт к таблицам&quot;.
+				&#13;&#13;В этом режиме, после применения стиля для абзацев в таблице, применяется шрифт 13 пт ко всем абзацам, которые хотя бы частично попали в выделение.
+				"		
+				/>
+				
+				<button id="__cmd_ApplyMemoryFont14pt" image="__img_ApplyMemory14pt"
+				label="Применять 14 пт к таблицам" onAction="MacrosOfStyleGroup_BWT20210103" 
+				screentip="Включить режим &quot;Применять 14 пт к таблицам&quot;"
+				supertip="Применить к текущему выделению шрифт 14 пт и включить режим &quot;Применять 14 пт к таблицам&quot;.
+				&#13;&#13;В этом режиме, после применения стиля для абзацев в таблице, применяется шрифт 14 пт ко всем абзацам, которые хотя бы частично попали в выделение.
+				"		
+				/>
+			
+			</menu>
+		
+		</splitButton>
+		
+	</box>
+	
+	<box id="box_Style_Table_I" boxStyle="horizontal">
+		
+		<button id="__cmd_StyleTable_I" image="__img_StyleTableI" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Стиль для абзацев в таблице, отступ первой строки.          "
+		supertip="    ЛКМ
+		&#13;Отрывать от следующего.
+		&#13;&#13;+ CTRL
+		&#13;Не отрывать от следующего.		
+		&#13;&#13;+ ALT
+		&#13;по ширине, оступ первой строки 1,25 см (прямое форматирование).
+		"
+		/>
+		
+		<button id="__cmd_StyleTable_W" image="__img_StyleTableW" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Стиль для абзацев в таблице, выравнивание по ширине"
+		supertip="    ЛКМ
+		&#13;Отрывать от следующего.
+		&#13;&#13;+ CTRL
+		&#13;Не отрывать от следующего.		
+		&#13;&#13;+ ALT
+		&#13;по ширине (прямое форматирование).
+		"
+		/>
+		
+		<!-- <splitButton id="sb_StyleTable_I">			
+			<menu id="menu_Style_Table_I">				
+			</menu>
+		</splitButton> -->		
+		
+		<splitButton id="sb_StyleTable">
+		
+			<button id="__cmd_Style_Grid" image="__img_StyleTable1" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Применить стиль таблицы                                               "
+			supertip="    ЛКМ
+			&#13;Короткая таблица (стиль &quot;bwt_Grid1&quot;).
+			&#13;&#13;+ CTRL
+			&#13;Длинная таблица (стиль &quot;bwt_Grid2&quot;).
+			&#13;&#13;+ SHIFT
+			&#13;Таблица с уменьшенными верхними и нижними полями ячейки (стиль &quot;bwt_Grid3&quot;).
+			&#13;&#13;+ CTRL + SHIFT
+			&#13;Таблица с нулевыми верхними и нижними полями ячейки (стиль &quot;bwt_Grid4&quot;).
+			&#13;&#13;+ ALT
+			&#13;Невидимая таблица для разных целей (стиль &quot;bwt_Grid_Invisible&quot;).	
+			&#13;&#13;+ CTRL + ALT
+			&#13;Невидимая таблица для формул (стиль &quot;bwt_Grid_Eq&quot;).
+			&#13;&#13;+ ESC
+			&#13;Cтиль &quot;Сетка таблицы&quot; или &quot;Table Grid&quot;.
+			&#13;&#13;+ SHIFT + ESC
+			&#13;Cтиль &quot;Обычная таблица&quot;.
+			"
+			/>
+			
+			<menu id="__menu_Style_Grid">
+			
+				<control idMso="TableInsertGallery" />
+			
+				<menuSeparator id="__ms_Style_Grid" />
+				
+				<control idMso="TableStylesGalleryWord" />
+			
+				<button id="__cmd_Style_Grid_NoKeyPressed" image="__img_StyleTable1"
+				label="Короткая таблица" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Короткая таблица"
+				supertip="Применить стиль &quot;bwt_Grid1&quot;."
+				/>
+				
+				<button id="__cmd_Style_Grid_Ctrl" image="__img_StyleTable2"
+				label="Длинная таблица" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Длинная таблица"
+				supertip="Применить стиль &quot;bwt_Grid2&quot;."
+				/>
+				
+				<button id="__cmd_Style_Grid_Shift" image="__img_StyleTable3"
+				label="Короткая таблица. Малые поля ячейки" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Короткая таблица, малые поля ячейки"
+				supertip="Применить стиль &quot;bwt_Grid3&quot;
+				&#13;&#13;Таблица с уменьшенными верхними и нижними полями ячейки.
+				"
+				/>
+				
+				<button id="__cmd_Style_Grid_CtrlShift" image="__img_StyleTable4"
+				label="Короткая таблица. Нулевые поля ячейки" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Короткая таблица, нулевые поля ячейки"
+				supertip="Применить стиль &quot;bwt_Grid4&quot;.
+				&#13;&#13;Таблица с нулевыми верхними и нижними полями ячейки."
+				/>
+				
+				<button id="__cmd_Style_Grid_Alt" image="__img_StyleTableInvisible"
+				label="Невидимая таблица для разных целей" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Невидимая таблица для разных целей"
+				supertip="Используется, например, для создания подписного листа.
+				&#13;&#13;Имеет нулевые поля ячеек, чтобы отображение в разных версиях Word было одинаковым."
+				/>
+				
+				<button id="__cmd_Style_Grid_CtrlAlt" image="__img_StyleTableEq"
+				label="Невидимая таблица для формул" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Невидимая таблица для формул"
+				supertip="Применяется автоматически при выполнении макроса нумерации формул с использованием сетки таблицы."
+				/>
+				
+				<button id="__cmd_Style_Grid_Esc"
+				label="Стиль &quot;Сетка таблицы&quot;" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Стиль &quot;Сетка таблицы&quot;"
+				supertip="Этот стиль используется по умолчанию при вставке новой таблицы."
+				/>
+				
+				<button id="__cmd_Style_Grid_ShiftEsc"
+				label="Стиль &quot;Обычная таблица&quot;" onAction="MacrosOfStyleGroup_BWT20210103"
+				screentip="Стиль &quot;Обычная таблица&quot;"
+				supertip="Похож на стиль &quot;Сетка таблицы&quot;, но линии невидимы."
+				/>
+				
+				<!-- <menuSeparator id="__ms_Style_Grid_ApplyMemoryFont" /> -->
+				
+				<menuSeparator id="__ms_TableShowGridlines" />
+				
+				<control idMso="TableSelectMenu" />
+				<control idMso="TableShowGridlines" />
+				<control idMso="TablePropertiesDialog" />
+				
+				<menuSeparator id="__ms_TableDeleteRows" />
+				
+				<control idMso="TableDeleteRowsAndColumnsMenuWord" />
+				<control idMso="TableRowsInsertAboveWord" showLabel="false" />
+				<control idMso="TableRowsInsertBelowWord" showLabel="false" />
+				<control idMso="TableColumnsInsertLeft" showLabel="false" />
+				<control idMso="TableColumnsInsertRight" showLabel="false" />					
+				
+				<menuSeparator id="__ms_TableSplitTable" />
+				
+				<control idMso="TableSplitTable" showLabel="false"/>
+				
+				<menuSeparator id="__ms_TableRowsDistribute" />
+				
+				<control idMso="TableRowsDistribute" />
+				<control idMso="TableColumnsDistribute" />
+				<control idMso="TableAutoFitMenu" />				
+				
+				<menuSeparator id="__ms_TableCellAlign" />
+				
+				<control idMso="TableCellAlignTop" />
+				<control idMso="TableCellAlignCenterVertically" />
+				<control idMso="TableCellAlignBottom" showLabel="false" />
+				
+				<control idMso="TableOptionsDialog" />
+				<control idMso="RowHeight" />
+				
+			</menu>
+			
+		</splitButton>
+		
+	</box>
+	
+	
+	<!-- <separator id="__StyleSeparatorStyleFig" /> -->
+		
+	
+	<box id="__box_StyleFigEq" boxStyle="vertical">
+	<!-- <box id="__box_StyleFig" boxStyle="horizontal"> -->		
+		<splitButton id="__sb_StyleFig">
+		<button id="__cmd_StyleFig" image="__img_StyleFig" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Стиль для рисунка                                       "
+		supertip="    ЛКМ
+		&#13;Рисунок.		
+		&#13;&#13;+ CTRL
+		&#13;Нулевой интервал перед.		
+		"
+		/>
+		<menu id="__menu_StyleFig">
+			<button id="__cmd_StyleFigNoKeyPressed" image="__img_StyleFig"
+			label="Рисунок" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Стиль абзаца с интервалом перед"
+			supertip=" "
+			/>
+			<button id="__cmd_StyleFigCtrl" image="__img_StyleFig"
+			label="Рисунок с нулевым интервалом перед" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Нулевой интервал перед"
+			supertip=" "
+			/>
+		</menu>
+		</splitButton>
+	<!-- </box> -->	
+	
+	<!-- <box id="__box_StyleFigCaption" boxStyle="horizontal"> -->				
+		<splitButton id="__sb_StyleFigCaption">
+		<button id="__cmd_StyleFigCaption" image="__img_StyleFigCaption" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Стиль для названия рисунка                                                  " 
+		supertip="    ЛКМ
+		&#13;Название рисунка.
+		&#13;&#13;+ CTRL
+		&#13;Название рисунка, не включаемое в перечень рисунков. Либо необязательный подрисуночный текст, согласно ЕСПД.
+		&#13;&#13;+ SHIFT
+		&#13;Наименование рисунка, согласно ЕСПД (над рисунком).
+		"
+		/>
+		<menu id="__menu_StyleFigCaption">
+			<button id="__cmd_StyleFigCaptionNoKeyPressed" image="__img_StyleFigCaption"
+			label="Название рисунка" onAction="MacrosOfStyleGroup_BWT20210103"			
+			/>
+			<button id="__cmd_StyleFigCaptionCtrl" image="__img_StyleFigCaption"
+			label="Подрисуночный текст (ЕСПД)  /  Название рисунка, не включаемое в Перечень рисунков" onAction="MacrosOfStyleGroup_BWT20210103"			
+			/>
+			<button id="__cmd_StyleFigCaptionShift" image="__img_StyleFigCaption"
+			label="Наименование над рисунком (ЕСПД)" onAction="MacrosOfStyleGroup_BWT20210103"			
+			/>
+		</menu>
+		</splitButton>
+	<!-- </box> -->	
+	
+	<!-- <box id="__box_StyleEq" boxStyle="horizontal"> -->		
+		<splitButton id="__sb_StyleEqC">
+		<button id="__cmd_StyleEqC" image="__img_StyleEqC" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Стиль для формулы, выравнивание по центру"
+		supertip="    ЛКМ
+		&#13;Формула по центру.		
+		&#13;&#13;+ CTRL
+		&#13;Не отрывать от следующего.
+		"
+		/>		
+		<menu id="__menu_StyleEq" screentip="Выбор другого стиля для формул">
+			
+			<button id="__cmd_StyleEqL" image="__img_StyleEqL"
+			label="По левому краю" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Стиль для формулы, выравнивание по левому краю"
+			supertip="    ЛКМ
+			&#13;Формула по левому краю.		
+			&#13;&#13;+ CTRL
+			&#13;Не отрывать от следующего.		
+			"
+			/>			
+			<button id="__cmd_StyleEqCNoKeyPressed" image="__img_StyleEqC"
+			label="По центру" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Стиль для формулы, выравнивание по центру"
+			supertip="    ЛКМ
+			&#13;Формула по центру.		
+			&#13;&#13;+ CTRL
+			&#13;Не отрывать от следующего.
+			"
+			/>			
+			<button id="__cmd_StyleEqR" image="__img_StyleEqR"
+			label="По правому краю" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Стиль для формулы, выравнивание по правому краю"
+			supertip="Применяется к правой ячейке таблицы, в которой находится формула.		
+			"
+			/>
+			<menuSeparator id="ms_StyleEq" />
+			<button id="__cmd_StyleEqI" image="__img_StyleEqI"
+			label="Нормативные ссылки" onAction="MacrosOfStyleGroup_BWT20210103"
+			screentip="Абзацный отступ, выравнивание по ширине"
+			supertip="    ЛКМ
+			&#13;Нормативная ссылка.		
+			&#13;&#13;+ CTRL
+			&#13;Не отрывать от следующего.		
+			"
+			/>
+			
+		</menu>
+		</splitButton>		
+	</box>
+	<!-- </box> -->
+	
+	<dialogBoxLauncher>
+		<button idMso="StylesPane" />
+	</dialogBoxLauncher>
+</group>
+
+
+
+<!-- <group id="__GroupHeaderFooterDialog" label="К" getVisible="group_GetVisible2021" image="__img_HeaderFooterDialog">
+	<button id="__cmd_HeaderFooterDialog" image="__img_HeaderFooterDialog" onAction="MacrosOfOtherGroups_BWT20210103"
+	screentip="Диалог &quot;Колонтитулы&quot;."	
+	/>
+	<button id="__cmd_StampDataDialog" imageMso="D" onAction="MacrosOfOtherGroups_BWT20210103"
+	screentip="Диалог &quot;Ввод данных&quot;."	
+	/>
+	<button id="__cmd_TextProcessingDialog" imageMso="FindDialog" onAction="MacrosOfOtherGroups_BWT20210103"
+	screentip="Диалог &quot;Поиск текста&quot;."	
+	/>	
+</group> -->
+
+<!--  -->
+<!-- ССЫЛКИ -->
+<!--  -->
+<group id="__GroupLink" label="Слк" getVisible="group_GetVisible2021" image="__img_RefDialog">			
+	<box id="__LinkBox1" boxStyle="horizontal">
+		<!-- <control idMso="IndexAndTables" imageMso="TableOfContentsDialog" label="Диалог &quot;Оглавление и указатели&quot;" showLabel="false" /> -->
+		<!-- <button id="__cmd_FastRefDialog" image="__img_FastRefDialog" onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Пользовательский диалог &quot;Быстрые перекрестные ссылки&quot;."		
+		/> -->
+		<button id="__cmd_FastRefDialog" image="__img_FastRefDialog" onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Быстрая вставка перекрестных ссылок"		
+		supertip="Заменить обычный текст на перекрестные ссылки, в зависимости от выделенного текста:
+		&#13;&#13;1) Чтобы вставить ссылки на заголовки и абзацы, выделите только номера (не считая знаков препинания).
+		&#13;&#13;2) Чтобы вставить ссылки на рисунки или таблицы, выделите слово «рис» или «таб» и номера после него (при ссылке на один номер, его можно не выделять).
+		&#13;&#13;3) Чтобы вставить ссылки на формулы и источники в абзаце, щелкните по абзацу.
+		&#13;&#13;4) Чтобы вставить ссылки только на формулы или только на источники в абзаце, выделите открывающую круглую &quot;(&quot; или квадратную &quot;[&quot; скобку.		
+		"
+		/>
+		
+		<control idMso="FootnoteInsert" showLabel="false"/>						
+	</box>
+	<box id="__LinkBox2" boxStyle="horizontal">	
+		<!-- <button id="__cmd_InsertFieldDialog" image="__img_InsertFieldDialog"   onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Диалог &quot;Вставить поле&quot;."		
+		/> -->
+		
+		<!-- <control idMso="CrossReferenceInsert" showLabel="false" /> -->
+		
+		<control idMso="BookmarkInsert" showLabel="false" />
+				
+		<button id="__cmd_UpdateFields" image="__img_UpdateFields" onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Обновить все поля в документе, кроме оглавлений." 
+		supertip="    ЛКМ		
+		&#13;Обновить поля через предварительный просмотр или программно (см. вкладку РТФ в настройках ГСТ). При этом оглавления иногда обновляются, иногда нет.
+		&#13;&#13;+ CTRL
+		&#13;Обновить поля ПРОГРАММНО (независимо от настроек ГСТ).
+		&#13;&#13;+ CTRL + SHIFT
+		&#13;Вызвать диалог &quot;Преобразовать поля в текст&quot;.
+		"
+		/>
+		
+	</box>	
+	<box id="__LinkBox3" boxStyle="horizontal">				
+		<button id="__cmd_RefDialog" image="__img_RefDialog"   onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Пользовательский диалог &quot;Перекрестные ссылки&quot;."
+		supertip="    ЛКМ
+		&#13;Открыть диалог.
+		&#13;&#13;+ CTRL
+		&#13;Поиск по слову &quot;Ошибка!&quot;.
+		&#13;&#13;+ CTRL + SHIFT
+		&#13;Открыть диалог &quot;Поиск текста&quot; для поиска аббревиатур.
+		&#13;&#13;+ ALT
+		&#13;Применить знаковый стиль для скрытия перекрестных ссылок &quot;bwt__HideRef&quot;.
+		"
+		/>
+			
+		<button id="__cmd_UpdateFields2" image="__img_UpdateFields2"   onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Обновить оглавление                      "		
+		supertip="    
+		&#13;Обновить все поля TOC в документе (оглавления, перечни рисунков и таблиц).
+		&#13;&#13;Затем обновить оглавления, составленные из перекрестных ссылок и гиперссылок с использованием стилей &quot;bwt_TOC1&quot;, &quot;bwt_TOC2&quot; и т.д.		
+		&#13;&#13;Затем выполнить обновление нормативных ссылок в абзацах, имеющих стили &quot;bwt_Eq1_I&quot; и &quot;bwt_Eq2_I&quot;.
+		"
+		/>		
+		
+		<!-- <button id="__cmd_UpdateFields2" imageMso="TableOfContentsUpdate"   onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Полное обновление полей в документе.              "
+		supertip="Сначала обновить поля через предварительный просмотр, потом программно обновить оглавления.
+		"/> -->
+	</box>
+	<dialogBoxLauncher>
+		<button idMso="FootnoteEndnoteDialog" />
+	</dialogBoxLauncher>
+</group>
+<!--  -->
+<!-- СИМВОЛЫ -->
+<!--  -->
+<!-- <group id="__GroupSymbol" label="Сим" getVisible="group_GetVisible2021" imageMso="GroupInsertSymbols">
+	<dialogBoxLauncher>
+		<button idMso="SymbolsDialog" />
+	</dialogBoxLauncher>
+</group> -->
+
+<!--  -->
+<!-- БУФЕР ОБМЕНА -->
+<!--  -->
+<group id="__GroupClipboard" label="Буф" getVisible="group_GetVisible2021" imageMso="GroupClipboard">	
+	<control idMso="PasteMenu" showLabel="false" />
+	<control idMso="Cut" showLabel="false" />	
+	<control idMso="Copy" showLabel="false" />	
+	<dialogBoxLauncher>
+		<button idMso="ShowClipboard" />
+	</dialogBoxLauncher>
+</group>
+<!-- <group idMso="GroupClipboard" label="Буфер" >
+
+</group> -->
+
+<!--  -->
+<!-- ШРИФТ -->
+<!--  -->				
+<group id="__GroupFont" label="Шрифт" getVisible="group_GetVisible2021" imageMso="GroupBlogBasicText">
+	<box id="__BoxFontType1" boxStyle="horizontal">		
+		<control idMso="Font" showLabel="false" />
+		<control idMso="FontSize" showLabel="false" />
+	</box>
+	<box id="__BoxFontType2" boxStyle="horizontal">
+		<control idMso="Bold" showLabel="false" />
+		<!-- <button id="__cmd_HotkeyToggleBold" imageMso="Bold" onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Полужирный (Ctrl+B)"
+		supertip="Применение полужирного начертания к тексту.
+		&#13;&#13;Это макрос ГСТ.
+		"
+		/> -->
+		
+		<control idMso="Italic" showLabel="false" />
+		<!-- <button id="__cmd_HotkeyToggleItalic" imageMso="Italic" onAction="MacrosOfOtherGroups_BWT20210103" 
+		screentip="Курсив (Ctrl+I)"
+		supertip="Применение курсивного начертания к тексту.
+		&#13;&#13;Это макрос ГСТ."
+		/> -->	
+		
+		<control idMso="UnderlineGallery" showLabel="false" 
+		screentip="Подчеркнутый (Ctrl+U)"
+		supertip="Подчеркивание текста.
+		&#13;&#13;Второе сочетание: Ctrl+Shift+U."		
+		/>
+		<!-- <button id="__cmd_HotkeyUnderline" imageMso="Underline" onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Подчеркнутый"
+		supertip="Подчеркнуть текст одинарной линией или убрать подчеркивание.
+		&#13;&#13;Это макрос ГСТ."
+		/> -->
+		
+		
+		<control idMso="Strikethrough" showLabel="false" />
+		<!-- <button id="__cmd_HotkeyStrikethrough" imageMso="Strikethrough" onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Зачеркнутый"
+		supertip="Зачеркивание текста линией.
+		&#13;&#13;Это макрос ГСТ."
+		/> -->
+		
+		<control idMso="Subscript" showLabel="false" />
+		<!-- <button id="__cmd_HotkeyToggleSubscript" imageMso="Subscript" onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Подстрочный (Ctrl+=)"
+		supertip="Ввод маленьких букв ниже опорной линии текста.
+		&#13;&#13;Это макрос ГСТ."
+		/> -->
+		
+		<control idMso="Superscript" showLabel="false" />
+		<!-- <button id="__cmd_HotkeyToggleSuperscript" imageMso="Superscript" onAction="MacrosOfOtherGroups_BWT20210103"
+		screentip="Надстрочный (Ctrl+Shift++)"
+		supertip="Ввод маленьких букв выше опортной линии текста.
+		&#13;&#13;Это макрос ГСТ."
+		/> -->
+		
+		<!-- <control idMso="ClearFormatting" showLabel="false" /> -->   <!-- перенес чуть ниже -->
+	</box>
+	<box id="__BoxFontFormat" boxStyle="horizontal">
+		<control idMso="FormatPainter" showLabel="false" />				
+		<control idMso="TextHighlightColorPicker" showLabel="false" />
+		<control idMso="FontColorPicker" showLabel="false" />	
+		<control idMso="ChangeCaseGallery" showLabel="false" />
+		<!-- <control idMso="FontSizeIncreaseWord" showLabel="false" />
+		<control idMso="FontSizeDecreaseWord" showLabel="false" /> -->  <!-- не использовал это ни разу за всё время существования ГСТ -->	
+		<control idMso="ClearFormatting" showLabel="false" />
+	</box>	
+	<dialogBoxLauncher>
+		<button idMso="FontDialog" />
+	</dialogBoxLauncher>
+</group>
+
+<!--  -->				
+<!-- АБЗАЦ -->
+<!--  -->				
+<group id="__GroupParagraph" label="Абзац" getVisible="group_GetVisible2021" imageMso="GroupAlignmentExcel">	
+	<box id="__BoxParagraph1" boxStyle="horizontal">		
+		<control idMso="BulletsGalleryWord" showLabel="false" />
+		<control idMso="NumberingGalleryWord" showLabel="false" />
+		<!-- <control idMso="ShowClipboard" showLabel="false" />
+		<control idMso="PasteMenu" showLabel="false"  />
+		<control idMso="FormatPainter" showLabel="false"  /> -->		
+		<control idMso="MultilevelListGallery" />
+		<!-- <control idMso="IndentDecreaseWord" showLabel="false" /> -->
+		<!-- <control idMso="IndentIncreaseWord" showLabel="false" /> -->	
+	</box>
+	<box id="__BoxParagraph2" boxStyle="horizontal">
+		<control idMso="AlignLeft" showLabel="false" />
+		<control idMso="AlignCenter" showLabel="false" />
+		<control idMso="AlignRight" showLabel="false" />
+		<control idMso="AlignJustify" showLabel="false" />						
+		<control idMso="LineSpacingMenu" showLabel="false" />
+	</box>
+	<box id="__BoxParagraph3" boxStyle="horizontal">	
+		<control idMso="ShadingColorPicker" showLabel="false" />
+		<control idMso="TableBordersMenu" showLabel="false" />
+		<control idMso="SortDialogClassic" showLabel="false" />
+		<control idMso="ParagraphMarks" showLabel="false" />		
+	</box>
+	<dialogBoxLauncher>
+		<button idMso="ParagraphDialog" />
+	</dialogBoxLauncher>
+</group>				
+
+<!--  -->
+<!-- РЕДАКТИРОВАНИЕ -->
+<!--  -->
+<!-- <group idMso="GroupEditing" label="Ред"> -->
+<group id="__GroupEditing" label="Ред" getVisible="group_GetVisible2021" imageMso="FindDialog" >
+	<box id="__box_SelectMenu" boxStyle="vertical">
+		<control idMso="SelectMenuExcel" showLabel="false" />
+		<control idMso="ReplaceDialog" showLabel="false" />
+		<control idMso="SelectMenu" showLabel="false" />
+	</box>
+</group>
+
+<!--  -->
+<!-- Стандартные группы с вкладки Главная -->
+<!--  -->
+<group idMso="GroupClipboard" getVisible="group_GetVisible2025" >	
+</group>
+<group idMso="GroupFont" getVisible="group_GetVisible2025" >	
+</group>
+<group idMso="GroupParagraph" getVisible="group_GetVisible2025" >	
+</group>
+<group idMso="GroupStyles" getVisible="group_GetVisible2025" >	
+</group>
+<group idMso="GroupEditing" getVisible="group_GetVisible2025" >	
+</group>
+
+<!--  -->
+<!-- ТАБЛИЦА -->
+<!--  -->				
+<group id="__GroupTable" label="Табл" getVisible="group_GetVisible2021" imageMso="TableInsert" >
+	<box id="__TableGroupBox1" boxStyle="horizontal">						
+		<control idMso="TableDrawTable" showLabel="false" />
+		<control idMso="TableEraser" showLabel="false" />
+		<control idMso="TableDrawBorderPenStyle" imageMso="OutlineDashesGallery" showLabel="false" />
+		<control idMso="TableDrawBorderPenWeight" imageMso="OutlineWeightGallery" showLabel="false" />			
+	</box>
+	<box id="__TableGroupBox2" boxStyle="horizontal" >	
+		<!-- <control idMso="TableDeleteRowsAndColumnsMenuWord" showLabel="false" /> -->  <!-- слишком много места занимает -->
+		
+		<control idMso="TableRowsInsertAboveWord" showLabel="false" />
+		<control idMso="TableRowsInsertBelowWord" showLabel="false" />
+		<control idMso="TableColumnsInsertLeft" showLabel="false" />
+		<control idMso="TableColumnsInsertRight" showLabel="false" />
+		<!-- <control idMso="TableCellAlignMiddleCenter" showLabel="false" /> --> <!-- лучше делать только вертикальное выравнивание, без горизонтального -->
+		<control idMso="TableCellAlignTop" showLabel="false" />
+	</box>
+	<box id="__TableGroupBox3" boxStyle="horizontal">
+		<control idMso="TableInsertGallery" showLabel="false" />		
+		<!-- <control idMso="MergeCells" showLabel="false" />
+		<control idMso="SplitCells" showLabel="false" /> -->
+		<control idMso="TableSplitTable" showLabel="false"/>
+		<control idMso="TableRowsDistribute" showLabel="false" />
+		<control idMso="TableColumnsDistribute" showLabel="false" />		
+							
+		<menu id="__menu_GroupTable">
+			
+			<control idMso="TableStylesGalleryWord" />
+			<control idMso="ShadingColorPicker" />
+			
+			<menuSeparator id="ms_menuGroupTable0" />
+			
+			<control idMso="BorderColorPicker" /> <!-- Цвет пера -->
+			<control idMso="TableBordersMenu" />
+		
+			<menuSeparator id="ms_menuGroupTable1" />
+		
+			<control idMso="TableSelectMenu" />			
+			<control idMso="TableShowGridlines" />
+			<control idMso="TablePropertiesDialog" />
+			
+			<menuSeparator id="ms_menuGroupTable2" />
+			
+			<control idMso="TableDeleteRowsAndColumnsMenuWord" />
+			
+			<menuSeparator id="ms_menuGroupTable3" />
+			
+			<control idMso="TableRowsDistribute" />
+			<control idMso="TableColumnsDistribute" />
+			<control idMso="TableAutoFitMenu" />
+			
+			<menuSeparator id="ms_menuGroupTable4" />
+			
+			<!-- <control idMso="TableCellAlignTopCenter" showLabel="false" />
+			<control idMso="TableCellAlignMiddleCenter" showLabel="false" />
+			<control idMso="TableCellAlignBottomCenter" showLabel="false" /> -->
+			<control idMso="TableCellAlignTop" showLabel="false" />
+			<control idMso="TableCellAlignCenterVertically" showLabel="false" />
+			<control idMso="TableCellAlignBottom" showLabel="false" />
+			
+			<control idMso="TableOptionsDialog" />						
+			<!-- <control idMso="TableSelect" /> -->
+		</menu>
+	</box>
+	<dialogBoxLauncher>
+		<!-- <button idMso="TableInsertDialogWord" /> -->
+		<button idMso="TablePropertiesDialog" />
+	</dialogBoxLauncher>
+</group>
+<!--  -->
+<!-- РАЗРАБОТЧИК -->
+<!--  -->								
+<group id="__GroupMacros" label="Разраб" getVisible="group_GetVisible2021" imageMso="StatusBarTruncateWarning">	
+	<box id="__BoxMacros1" boxStyle="vertical">
+		<control idMso="VisualBasic" showLabel="false"/>
+		<control idMso="MacroPlay" showLabel="false"/>						
+		<control idMso="DocumentTemplate" showLabel="false" />
+	</box>
+	<box id="__BoxMacros2" boxStyle="vertical">						
+		<control idMso="MacroRecordOrStop" showLabel="false"/>
+		<control idMso="MacroRecorderPause" showLabel="false"/>
+		<control idMso="MacroSecurity" showLabel="false" />
+	</box>
+	
+	<!-- <box id="__BoxMacros3" boxStyle="vertical">
+		<button id="__cmd_TestMacro1" label="R1" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Поиск и замена 1 (тестовый макрос)                                                                   "		
+		supertip="Поиск и замена на основе базы данных в папке &quot;Replace_database_1&quot;.
+		"
+		/>
+		
+		<button id="__cmd_TestMacro2" label="R2" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Поиск и замена 2 (тестовый макрос)                                                                   "		
+		supertip="Поиск и замена на основе базы данных в папке &quot;Replace_database_2&quot;.
+		"
+		/>
+		
+		<button id="__cmd_TestMacro3" label="R3" onAction="MacrosOfStyleGroup_BWT20210103"
+		screentip="Поиск и замена 3 (тестовый макрос)                                                                   "		
+		supertip="Поиск и замена на основе базы данных в папке &quot;Replace_database_3&quot;.
+		"
+		/>
+	</box> -->
+
+
+	<!-- <button id="__cmd_HeaderFooterDialogDeveloper" image="__img_HeaderFooterDialogDeveloper" onAction="MacrosOfOtherGroups_BWT20210103"
+	screentip="Диалог &quot;Колонтитулы&quot;. Для разработчика"	
+	/>
+	
+	<button id="__cmd_MsgBoxFieldCode" imageMso="F" onAction="MacrosOfOtherGroups_BWT20210103"
+	screentip="Прочитать поле"
+	supertip="Вывести сообщение, содержащее код выделенного поля.
+	"
+	/>
+	
+	<button id="__cmd_MsgBoxCellCoordinates" imageMso="C" onAction="MacrosOfOtherGroups_BWT20210103"
+	screentip="Прочитать координаты ячейки таблицы"
+	supertip="Вывести сообщение, содержащее номер строки и номер столбца выделенной ячейки.
+	"
+	/> -->
+	
+</group>
+
+
+
+
+
+
+
+<!--  -->
+<!-- МУСОР -->
+<!--  -->
+	
+	<!-- <box id="__BoxNoteExampleApply" boxStyle="vertical">
+	
+		<button id="__cmd_StyleNote" image="__img_StyleNote" onAction="MacrosOfOtherGroups_BWT20210103"		
+		screentip="Примечание	                                                     "
+		supertip="Применяет абзацные стили для примечаний. Существующие поля LISTNUM преобразует в обычный текст.
+		&#13;&#13;Примечания выделяют уменьшенным размером шрифта. Слово «Примечание» выделяют р а з р я д к о й (см. п. 6.12 ГОСТ Р 2.105-2019).
+		&#13;&#13;    ЛКМ
+		&#13;Отступ.
+		&#13;&#13;+ CTRL
+		&#13;Не отрывать от следующего.
+		"
+		/>
+		
+		<button id="__cmd_StyleExample" image="__img_StyleExample" onAction="MacrosOfOtherGroups_BWT20210103"		
+		screentip="Пример                                                               " 
+		supertip="Применяет абзацные стили для примеров Существующие поля LISTNUM преобразует в обычный текст.
+		&#13;&#13;Примеры размещают, нумеруют и оформляют так же, как и примечания, но выделяют полужирным курсивом, уменьшенным размером шрифта (см. п. 6.14 ГОСТ Р 2.105-2019).
+		&#13;&#13;    ЛКМ
+		&#13;Отступ.
+		&#13;&#13;+ CTRL
+		&#13;Не отрывать от следующего.
+		"
+		/>		
+		
+	</box> -->	
+
+
+
+
+			</tab>
+		</tabs>
+	</ribbon>
+</customUI>

@@ -1,0 +1,67 @@
+
+Поместите шаблон "BWT hotkeys" в папку STARTUP, чтобы сочетания работали.
+В этом шаблоне сочетания назначены следующим образом.
+
+Основной текст:
+Ctrl+N		A_HotkeyBody1
+Ctrl+Shift+N	A_HotkeyBody2
+
+Ненумерованные заголовки:
+Ctrl+~		A_HotkeyHeading_NoNum1
+Ctrl+Shift+~	A_HotkeyHeading_NoNum2
+
+Заголовки:
+Ctrl+1		A_HotkeyHeading_1
+Ctrl+2		A_HotkeyHeading_2
+Ctrl+3		A_HotkeyHeading_3
+Ctrl+4		A_HotkeyHeading_4
+Ctrl+5		A_HotkeyHeading_5
+
+Нумерованные абзацы:
+Ctrl+Shift+1	A_HotkeyParagraph_1
+Ctrl+Shift+2	A_HotkeyParagraph_2
+Ctrl+Shift+3	A_HotkeyParagraph_3
+Ctrl+Shift+4	A_HotkeyParagraph_4
+Ctrl+Shift+5	A_HotkeyParagraph_5
+
+Нумерация РТФ:
+[не назначено]	A_HotkeyCaptionFigure
+[не назначено]	A_HotkeyCaptionTable
+[не назначено]	A_HotkeyCaptionEquationL
+[не назначено]	A_HotkeyCaptionEquationC
+
+
+
+Бонус: возможные сочетания (не были назначены):
+CTRL+B		A_HotkeyToggleBold		(полужирный)
+CTRL+I		A_HotkeyToggleItalic		(наклонный)
+Ctrl+U		A_HotkeyUnderline		(подчеркнутый одинарной линией)
+[не придумал]	A_HotkeyStrikethrough		(зачеркнутый)
+CTRL+=		A_HotkeyToggleSubscript		(нижний индекс)
+CTRL+SHIFT++	A_HotkeyToggleSuperscript	(верхний индекс)
+
+
+
+---------
+Для справки
+Сочетания по умолчанию в Normal
+
+Ctrl+N		FileNewDefault (создать новый документ)
+Ctrl+Shift+N	NormalStyle (применить стиль "Обычный"; если выделить часть абзаца, то фактически "Очистить формат")
+
+Ctrl+~		[клавиша-префикс] (что это значит - непонятно)
+Ctrl+Shift+~	[клавиша-префикс] (что это значит - непонятно)
+
+Ctrl+1		SpacePara1 (установить одинарный междустрочный интервал абзаца)
+Ctrl+2		нет
+Ctrl+3		LockFields (запретить обновление выделенных полей Word)
+Ctrl+4		UnlockFields (разрешить обновление выделенных полей Word)
+Ctrl+5		нет
+
+Ctrl+Shift+1	GrowFont (увеличить размер шрифта)
+Ctrl+Shift+2	[клавиша-префикс] (что это значит - непонятно)
+Ctrl+Shift+3	нет
+Ctrl+Shift+4	нет
+Ctrl+Shift+5	нет
+
+
