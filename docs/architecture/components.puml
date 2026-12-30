@@ -1,0 +1,55 @@
+@startuml
+title ГСТ 7.11.4 • Архитектура шаблона Word
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam defaultFontName DejaVu Sans
+skinparam ArrowColor #435567
+skinparam packageStyle rectangle
+skinparam nodesep 24
+skinparam ranksep 38
+
+package "Входы Word" {
+  component "Лента ГСТ\ncustomUI/customUI.xml" as ribbon #E8F0FA
+  component "Сочетания клавиш\nWord" as keys #E8F0FA
+}
+package "Точки входа VBA" {
+  component "modBwtXML\nСостояние и видимость ленты" as ui #E8F0FA
+  component "modBwtMain\nВыбор команды по control.ID" as main #E8F0FA
+  component "mod___BwtHotkeyMacros\nМакросы клавиатуры" as hot #E8F0FA
+}
+package "Прикладные компоненты VBA" {
+  component "Диалоги и параметры\n9 форм, modBwtOptions" as forms #F0F5E9
+  component "Оформление и нумерация\nСтили, заголовки, списки" as styles #F0F5E9
+  component "Подписи, ссылки и поля\nВставка, поиск, преобразование" as refs #F0F5E9
+  component "Оформление листов и реквизиты\nРамки, колонтитулы, свойства" as sheets #F0F5E9
+  component "Текстовые замены\nmodBwtReplace" as replace #F0F5E9
+}
+package "Данные и объекты" {
+  component "Активный документ Word\nSelection, Range, Styles, Fields,\nVariables, CustomDocumentProperties" as doc #FFF4DC
+  folder "BWT/Styles" as sf #FFF4DC
+  folder "BWT/Blocks и BWT/Visio" as blocks #FFF4DC
+  folder "BWT/Replace_database_*" as db #FFF4DC
+}
+ribbon --> main : onAction
+ribbon --> ui : onLoad, getVisible,\ngetPressed, onAction
+keys --> hot
+main --> styles
+main --> refs
+main --> forms : открытие диалогов
+hot --> styles
+hot --> refs
+forms --> styles : применить профиль
+forms --> refs : вставить ссылку или поле
+forms --> sheets : оформить лист
+forms --> replace : выбрать базу
+forms --> doc : параметры документа
+styles --> doc
+styles --> sf : импорт стилей
+refs --> doc
+sheets --> doc
+sheets --> blocks : чтение блоков и чертежей
+replace --> db : чтение правил
+replace --> doc : обработка выделения
+@enduml

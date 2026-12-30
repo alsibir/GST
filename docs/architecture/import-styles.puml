@@ -1,0 +1,38 @@
+@startuml
+title ГСТ 7.11.4 • Импорт профиля bwt_12pt
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+autonumber
+participant "Лента Word" as R #E8F0FA
+participant "modBwtMain" as M #E8F0FA
+participant "modBwtOptions" as O #F0F5E9
+participant "frmBwtOptionDialog" as F #F0F5E9
+participant "modBwtStylesCopyFromFile" as I #F0F5E9
+participant "Активный документ Word" as D #FFF4DC
+R -> M : MacrosOfStyleGroup_BWT20210103(control)
+M -> O : InvokeOptionDialog()
+opt Shift отпущена
+ O -> O : OptionDialog()
+ O -> F : .Show vbModeless
+ note over F : Пользователь выбирает профиль 12 пт
+ F -> F : cmdCopyStylesFromFile_bwt_12pt_Click()\n→ CopyStylesFromFileVar("bwt_12pt")
+ F -> O : DefineWordVariable(False, wv_StyleFileVar, …)
+ alt Включён вариант LISTNUM
+   F -> I : CopyBWTStylesFromFile("bwt_12pt_LISTNUM", blnError)
+ else Обычная нумерация
+   F -> I : CopyBWTStylesFromFile("bwt_12pt", blnError)
+ end
+ loop Перебор путей и расширений до успешного импорта
+   I -> D : CopyStylesFromTemplate(путь к файлу)
+ end
+ alt Стили скопированы
+   I --> F : blnError = False
+ else Источник не удалось применить
+   I -> I : Показать проверенные пути
+   I --> F : blnError = True
+   F -> F : Выход из CopyStylesFromFileVar
+ end
+end
+@enduml
